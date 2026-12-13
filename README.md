@@ -1,4 +1,4 @@
-# 無下限演武場 ｜ 卍慈異聞錄 · V11.0
+# 無下限演武場 ｜ 卍慈異聞錄 · V12.0
 
 [訪客遊玩](https://mr-kwchan.github.io/limitless-b02-play/)　[學生登記或登入](https://mr-kwchan.github.io/limitless-b02-play/#login)　[遊戲管理員登入](https://mr-kwchan.github.io/limitless-b02-play/#admin)
 
@@ -6,10 +6,13 @@
 
 ## 校園故事與重溫站
 
-- [校園故事](https://mr-kwchan.github.io/limitless-b02-play/#campus)提供 47 篇互動漫畫，可按身份篩選，未解鎖的戰鬥角色也可閱讀。每篇兩次選擇。選擇會改變信任和結局，玩家可重讀、採取補救行動及收集品格印章。收集 3、8、20、47 枚可獲新稱號。
+- [校園故事《放學未走》](https://mr-kwchan.github.io/limitless-b02-play/#campus)共 12 話，108 格全彩漫畫。每話有兩次選擇、四個結局和角色寄語。可用 A、B 鍵或點按對白選擇，用左方向鍵重選。目錄顯示今次遊玩已讀的結局，離開網頁或轉換帳戶後清空。漫畫路線不會寫入學生帳戶。
+- [第一話《欠我半隻蛋》](https://mr-kwchan.github.io/limitless-b02-play/#comic/naruto)　[第二話《天才，得咁短？》](https://mr-kwchan.github.io/limitless-b02-play/#comic/ed)　[第三話《展品揮咗下手》](https://mr-kwchan.github.io/limitless-b02-play/#comic/library)
+- [下載 A4 漫畫全冊](assets/AfterSchool.pdf)共 36 頁。點選每話第一頁的 A 或 B 翻到分支，再選左邊或右邊的結局。頁底可返回重選，或打開互動版。
+- [角色短篇](https://mr-kwchan.github.io/limitless-b02-play/#campus/archive)提供 47 篇互動故事，可按身份篩選，未解鎖的戰鬥角色也可閱讀。每篇兩次選擇。選擇會改變信任和結局，玩家可重讀、採取補救行動及收集品格印章。收集 3、8、20、47 枚可獲新稱號。
 - [艾爾凡斯的故事](https://mr-kwchan.github.io/limitless-b02-play/#campus/al)保留通往展覽廳的門框與校舍模型，襯托特製校服下的巨大盔甲。
 - [數學重溫站](https://mr-kwchan.github.io/limitless-b02-play/#review)可直接選擇 26 個課題，讀例題、看易錯位，再按入門、標準或進階練習。首次作答正確可記錄難度。錯題所屬課題列入「再試」，在另一題首次答對即可移出，離開遊戲後清空。
-- 校園故事及重溫練習只同步每篇最高結局等級和每課最高掌握難度。不會上載劇情選項，亦不影響校內操行及成績。
+- 角色短篇及重溫練習只同步每篇最高結局等級和每課最高掌握難度。不會上載劇情選項，亦不影響校內操行及成績。
 
 ## 遊戲帳戶
 
