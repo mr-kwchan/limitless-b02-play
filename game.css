@@ -1307,9 +1307,27 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
 
 .guestLocal{color:#dfebfd;text-shadow:0 1px 5px #000;font-weight:600;font-size:clamp(12px,.97vw,17px);text-align:center;line-height:1.45;letter-spacing:.03em;margin-top:1em}
 .officialButtons{display:flex;align-items:center;gap:.51em;justify-content:center;margin-top:1.05em}
-.officialButtons a{display:block;border:1px solid #daeaff9c;border-radius:.45em;color:#f4fbff;text-decoration:none;padding:.65em 1.05em;font-weight:750;background:#071935dc;line-height:1.2;font-size:clamp(14px,1.13vw,19px);white-space:nowrap;box-shadow:0 .23em 1.1em #0002}
-.officialButtons a:hover,.officialButtons a:focus-visible{background:#215279;border-color:#a0f4ff;color:white}
-.accountLine .officialButtons{margin:0}.accountLine .officialButtons a{font-size:.9em;padding:.42em .87em}
+.officialButtons button{display:block;border:1px solid #daeaff9c;border-radius:.45em;color:#f4fbff;text-decoration:none;padding:.65em 1.05em;font-weight:750;background:#071935dc;line-height:1.2;font-size:clamp(14px,1.13vw,19px);white-space:nowrap;box-shadow:0 .23em 1.1em #0002}
+.officialButtons button:hover,.officialButtons button:focus-visible{background:#215279;border-color:#a0f4ff;color:white}
+.accountLine .officialButtons{margin:0}.accountLine .officialButtons button{font-size:.9em;padding:.42em .87em}
 #duelChoices .advance{margin:.6em 0}
-@media(max-width:780px){.officialButtons{margin-top:.4em}.officialButtons a{padding:.58em .66em;font-size:14px}.guestLocal{margin-top:.35em}.accountLine .officialButtons{display:none}.front-cover .coverBlock{gap:1.25dvh}}
-@media(orientation:landscape) and (max-height:510px){.officialButtons a{font-size:12px;padding:.35em .7em}.guestLocal{font-size:10px;max-width:30em}.officialButtons{gap:.37em}.coverBlock .advance{margin-top:.2em}}
+@media(max-width:780px){.officialButtons{margin-top:.4em}.officialButtons button{padding:.58em .66em;font-size:14px}.guestLocal{margin-top:.35em}.accountLine .officialButtons{display:none}.front-cover .coverBlock{gap:1.25dvh}}
+@media(orientation:landscape) and (max-height:510px){.officialButtons button{font-size:12px;padding:.35em .7em}.guestLocal{font-size:10px;max-width:30em}.officialButtons{gap:.37em}.coverBlock .advance{margin-top:.2em}}
+.officialButtons button{font:inherit;font-size:clamp(14px,1.05vw,18px);font-weight:800;cursor:pointer}
+.accountLine{flex-wrap:wrap}
+.accountLine .officialButtons{font-size:15px}
+.officialButtons button:focus-visible{outline:2px solid white;outline-offset:3px}
+#front.front-login .gate,#front.front-settings .gate{border-radius:16px;box-shadow:0 18px 60px #020b15a6}
+#front.front-login .gateTabs button,#front.front-settings .gateTabs button{cursor:pointer}
+#front.front-login .gate .guestEntry{margin-top:8px}
+#front.front-login .gate p,#front.front-settings .gate p{line-height:1.55}
+@media(orientation:landscape) and (max-height:530px){.officialButtons button{font-size:13px}.front-login .pageBody,.front-settings .pageBody{padding-block:10px}}
+
+
+#portalSlot{position:relative;height:240px;display:grid;align-items:center;margin:16px 0 8px}
+.connectState{color:#c0e6ff;font-size:15px;line-height:1.55;text-align:center}
+.accountPortal{border:0;position:fixed;z-index:6;background:transparent;display:block;color-scheme:normal;touch-action:pan-y}
+.accountPortal[hidden],.connectState[hidden]{display:none!important}
+#syncNotice{z-index:12}
+.front-login .pageBox,.front-settings .pageBox{padding-bottom:32px}
+@media(orientation:landscape) and (max-height:540px){#portalSlot{margin:5px 0}.front-login .pageBox,.front-settings .pageBox{padding-top:10px;padding-bottom:20px}}
