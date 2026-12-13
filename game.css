@@ -1763,3 +1763,14 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
  .inkOptions button{font-size:15px;gap:.58em;display:grid;grid-template-columns:auto minmax(0,1fr);padding:.62em .9em}
  .inkOptions button small{grid-column:2;margin:0;font-size:.83em}
 }
+
+.inkOutcome:has(.deskQuestions){gap:.77em}
+.deskQuestions{font-size:.93em;border-top:1px dashed #3b415caa;border-bottom:1px dashed #3b415caa;color:#192542}
+.deskQuestions summary{cursor:pointer;padding:.56em .15em;font-weight:900;text-align:left;line-height:1.45;min-height:42px}
+.deskQuestions summary::marker{color:#a23813}
+.deskQuestions summary:focus-visible{outline:2px solid #a44215;outline-offset:2px}
+.deskQuestions summary:hover{color:#933011}
+.deskQuestions>div{padding:.76em .95em;background:#f3e8d4;border-left:4px solid var(--tint);margin-bottom:.8em}
+.deskQuestions h4{margin:0 0 .36em;font-size:1.14em}
+.deskQuestions p{line-height:1.62}
+.deskQuestions b{display:block;margin:.61em 0 .12em;color:#86300e}
