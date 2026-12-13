@@ -700,6 +700,13 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
 }
 @media(prefers-reduced-motion:reduce){.pageBox{animation:none}}
 
+.schoolYear{display:flex;gap:.25em;background:#06122eaa;padding:.23em;border-radius:.45em;white-space:nowrap}
+.schoolYear button{background:#102442;color:white;font-weight:800;border:0;padding:.46em .85em;border-radius:.32em}
+.schoolYear button[aria-pressed=true]{color:#031a30;background:#8cf6f6}
+.chapterTitle{flex-wrap:wrap}
+@media(max-width:950px){.schoolYear button{padding:.38em .51em}.chapterTitle{gap:.48em}.chapterTitle .tierInfo{display:none}.chapterTitle strong{font-size:1.05em}}
+@media(max-width:580px){.chapterTitle strong{display:none}.chapterTitle .tiers{margin-left:auto}.chapterTitle>span{display:none}}
+
 /* Practice scene selection */
 #front.front-fields{background:#060d1e}
 #front.front-fields .backdrop,#front.front-fields .motes{display:none}
@@ -1015,16 +1022,22 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
 .moveNote{color:#b8e8f8}
 @media(max-width:620px){.pickLine small{display:none}.pickLine{flex-wrap:wrap}}
 
+.ico.paintIcon{background-image:radial-gradient(ellipse at center,#244169,#101728 74%)!important;display:inline-flex;align-items:center;justify-content:center;overflow:hidden}
+.ico.paintIcon svg{width:98%;height:98%;filter:drop-shadow(0 0 3px #0008)}
+
+#load{background:linear-gradient(105deg,#030b23d6,#030b23b9),url(assets/cover9.webp) 62% center/cover no-repeat}
+#loadtext{font-variant-numeric:tabular-nums}
+
 /* S1 / 06 */
 .quickGuest,.accountLine button,.guestEntry,.gateTabs button,.joinBox button,.vaultActions>button:not(.advance),.netBar button,#another{border:1px solid #9eb2d45c;background:#0c2041d9;color:white;font-weight:750;padding:.65em 1.12em;font-size:clamp(14px,1.18vw,20px)}
 .quickGuest{letter-spacing:.14em;min-width:clamp(218px,21vw,410px);transform:skew(-6deg);border-color:#a2dcf4a0}
 .accountLine{display:flex;align-items:center;margin-bottom:2dvh;gap:1vw}
 .accountLine .syncMsg,.vaultActions .syncMsg,.save .syncMsg{font-size:14px;background:transparent;border:0;color:#cef1ff;padding:.2em}
-.front-main .frontHead,.front-duel .frontHead,.front-trial .frontHead,.front-battle .frontHead{margin-bottom:3dvh}
+.front-main .frontHead,.front-login .frontHead,.front-duel .frontHead,.front-trial .frontHead,.front-battle .frontHead{margin-bottom:3dvh}
 .front-main .modeLine{padding:clamp(10px,2.15dvh,26px) 1.4vw}
 .front-main .modes{width:clamp(410px,41vw,735px)}
 .front-main .modeLine:nth-child(4){border-left-color:#ac9dff}
-#front.front-duel .backdrop:after{background:linear-gradient(90deg,#03071beb 2%,#040d28dd 34%,transparent 74%)}
+#front.front-login .backdrop:after,#front.front-duel .backdrop:after{background:linear-gradient(90deg,#03071beb 2%,#040d28dd 34%,transparent 74%)}
 .gate{width:min(440px,43vw);margin-left:3vw;max-width:100%;background:linear-gradient(135deg,#0d2444f5,#061123e8);padding:clamp(16px,2.8dvh,36px);border:1px solid #7593b750;border-top:3px solid #ffc677;box-shadow:0 12px 45px #02061670;color:#ecf4ff}
 .gate form,.gate label,.duelGate{display:grid;gap:1.65dvh}
 .gate label{font-weight:700;gap:.55em;color:#bad9ec}
@@ -1038,8 +1051,8 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
 .gate p,.gate small,.netBar span{margin:0;font-size:14px;line-height:1.6;color:#c0d6e9}
 .guestEntry,.gate .advance{width:100%}
 .guestEntry small{font-weight:500}
-#netMessage{color:#ffcd83;font-weight:bold}
-#netMessage:empty{display:none}
+#loginMsg,#netMessage{color:#ffcd83;font-weight:bold}
+#loginMsg:empty,#netMessage:empty{display:none}
 #syncNotice{position:fixed;bottom:8%;left:10%;background:#102843;padding:1em;color:#fff}
 #front .heroList{grid-template-rows:auto 1fr auto 1fr}
 #front .heroList>div,.vaultGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,.65vw,12px)}
@@ -1098,7 +1111,7 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
  .front-main .modeLine strong{font-size:20px}
  #front.front-main .frontHead{margin:0 0 1vh}
  .accountLine{background:#09152bd9;padding:.4em}
- .front-duel .pageBox{justify-content:flex-end}
+ .front-login .pageBox,.front-duel .pageBox{justify-content:flex-end}
  .gate{width:100%;margin-left:0}.gateTabs button,.gate input,.guestEntry{font-size:16px}
  .vault{width:100%;font-size:14px}.vaultActions{gap:.5em}.vaultGrid{height:27dvh;min-height:170px}
  #front .pickHero span{font-size:clamp(10px,2.6vw,16px)}
@@ -1292,7 +1305,11 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
  #front.front-cover .backdrop,#front.front-main .backdrop{background-position:89% 22%}
 }
 
-.guestLocal{color:#f4fbff;text-shadow:0 2px 4px #000;font-weight:600;font-size:clamp(13px,1vw,18px);text-align:center;line-height:1.5;letter-spacing:.05em}
-#load{background:linear-gradient(105deg,#030b23cd,#030b23bd),url(assets/cover8.webp) 62% center/cover no-repeat}
-#loadtext{font-variant-numeric:tabular-nums}
+.guestLocal{color:#dfebfd;text-shadow:0 1px 5px #000;font-weight:600;font-size:clamp(12px,.97vw,17px);text-align:center;line-height:1.45;letter-spacing:.03em;margin-top:1em}
+.officialButtons{display:flex;align-items:center;gap:.51em;justify-content:center;margin-top:1.05em}
+.officialButtons a{display:block;border:1px solid #daeaff9c;border-radius:.45em;color:#f4fbff;text-decoration:none;padding:.65em 1.05em;font-weight:750;background:#071935dc;line-height:1.2;font-size:clamp(14px,1.13vw,19px);white-space:nowrap;box-shadow:0 .23em 1.1em #0002}
+.officialButtons a:hover,.officialButtons a:focus-visible{background:#215279;border-color:#a0f4ff;color:white}
+.accountLine .officialButtons{margin:0}.accountLine .officialButtons a{font-size:.9em;padding:.42em .87em}
 #duelChoices .advance{margin:.6em 0}
+@media(max-width:780px){.officialButtons{margin-top:.4em}.officialButtons a{padding:.58em .66em;font-size:14px}.guestLocal{margin-top:.35em}.accountLine .officialButtons{display:none}.front-cover .coverBlock{gap:1.25dvh}}
+@media(orientation:landscape) and (max-height:510px){.officialButtons a{font-size:12px;padding:.35em .7em}.guestLocal{font-size:10px;max-width:30em}.officialButtons{gap:.37em}.coverBlock .advance{margin-top:.2em}}
