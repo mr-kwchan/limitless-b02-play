@@ -1305,6 +1305,97 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
  #front.front-cover .backdrop,#front.front-main .backdrop{background-position:89% 22%}
 }
 
+
+/* Keep the eyes inside the artwork region, independently of the nameplate. */
+#front .heroList{grid-template-rows:auto auto minmax(0,1fr) auto;gap:1dvh}
+#front .heroList>div.paged,#front .vault .vaultGrid.paged{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(5px,.89dvh,15px)}
+#front .vault{max-width:min(98%,128dvh);gap:1.04dvh}
+#front .vault .vaultGrid.paged{height:clamp(270px,46dvh,685px)}
+#front .paged .pickHero{border:1px solid #6090afab;background:linear-gradient(135deg,#091a35,#061024);container-type:size;border-radius:5px}
+#front .paged .pickHero i{background-position-y:calc(42cqh - var(--eyepos))!important;transform-origin:50% 40%;inset:0;scale:1}
+#front .paged .pickHero:hover i{scale:1.045}
+#front .paged .pickHero span{display:flex;align-items:baseline;justify-content:space-between;gap:3px;font-size:clamp(13px,min(1.16vw,2.1dvh),24px);padding:1.6em .62em .42em;text-align:left;line-height:1.24;border-bottom:3px solid var(--char);background:linear-gradient(transparent,#050c1cc7 46%,#020b1a 100%)}
+#front .paged .pickHero span small{font-size:.75em;color:var(--char);letter-spacing:0}
+#front .paged .pickHero:before{z-index:2;line-height:1.2;font-size:clamp(10px,1.53dvh,16px)}
+#front .paged .pickHero[aria-pressed=true]{border:2px solid #fff;outline:2px solid var(--char);box-shadow:0 0 15px color-mix(in srgb,var(--char) 55%,transparent);transform:translateY(-1px)}
+#front .paged .pickHero:focus-visible{outline:3px solid white}
+#front .paged .pickHero svg{height:clamp(17px,2.7dvh,32px);width:clamp(17px,2.7dvh,32px);padding:3px}
+#front .heroList .pageTurn,#front .vault .pageTurn{position:relative;display:flex;justify-content:center;align-items:center;gap:.42em;min-height:30px;font-size:clamp(13px,1.65dvh,19px)}
+.pageTurn button{font:800 1.04em system-ui;color:#d3eafa;border:1px solid #487393;min-width:2.2em;min-height:2em;background:#0b213c;line-height:1;cursor:pointer;border-radius:4px}
+.pageTurn button:first-child,.pageTurn button:last-of-type{color:var(--cyan);font-size:1.42em;min-height:1.46em;min-width:1.7em}
+.pageTurn button[aria-current],.pageTurn button:focus-visible,.pageTurn button:hover{color:#07142a;background:var(--gold);border-color:#ffeca5}
+.pageTurn span{font:700 .93em system-ui;color:#b5d0ec;font-variant-numeric:tabular-nums;position:absolute;right:0}
+.fileBtn,.reroll,#vaultDesc .fileBtn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;color:#f5fbff;font-weight:800;border-radius:4px;border:1px solid #96c8e48a;background:#061932d9;padding:.47em .9em;font-size:clamp(13px,1.7dvh,20px);line-height:1.2}
+.fileBtn:hover,.reroll:hover,#vaultDesc .fileBtn:hover{background:#1a3c59;color:#ffe7a7}
+.fileBtn .chevs{width:1.1em;height:1em}
+.reroll{position:absolute;right:3.5vw;bottom:3.5dvh;z-index:3}
+.reroll svg{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2}
+#front .heroTitle .fileBtn{margin-top:.3em;color:var(--heroHue)}
+#front .heroTitle{gap:.22em}
+#front .heroTitle span{font-size:.89em;max-width:95%}
+#front .pickLine{flex-wrap:wrap;gap:.42em 1em}
+#front .pickLine small{color:var(--gold);font-size:.87em}
+#front .inspectSkill.superIcon{box-shadow:0 0 0 2px #ffd375;border-radius:50%}
+#superGauge{height:clamp(14px,1.12 * var(--ui),22px);width:100%;margin-top:3px}
+#superGauge i{background:linear-gradient(#ffe568,#e67700)}
+#superGauge.full{filter:drop-shadow(0 0 5px #ffb245)}
+#superGauge.full i{background:linear-gradient(#fffec0,#ffa316)}
+#spells .act.isSuper .name{color:#ffdd8d}
+#spells .act.isSuper .badge{outline:2px solid #ffc967;outline-offset:1px;border-radius:50%}
+#spells .act.isSuper.glowing .badge{box-shadow:0 0 22px #ffae45}
+#schoolCard{container-type:inline-size;padding:0;background:#07142a;color:white;border:1px solid var(--accent);width:min(900px,93vw);max-height:90dvh;margin:auto;box-shadow:0 20px 80px #000b;border-radius:10px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#schoolCard::backdrop{background:#010717d9;backdrop-filter:blur(5px)}
+#schoolCard[open]{display:grid;grid-template-columns:36% 1fr}
+.fileImage{background-repeat:no-repeat;background-color:#020716;position:relative}
+.fileImage:after{content:"";inset:0;position:absolute;background:linear-gradient(180deg,transparent 50%,#07142a 90%)}
+#schoolCard article{padding:clamp(15px,2.4vw,32px);font-size:clamp(15px,1.32vw,18px);line-height:1.6}
+#schoolCard header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.38em;margin-bottom:.8em;color:var(--accent)}
+#schoolCard header strong{font:900 1.6em var(--serif);color:white}
+.fileScene{padding:1.2em;background-size:cover;background-position:50% 55%;border-radius:4px;text-shadow:1px 1px 6px #001020}
+.fileScene h2{font:900 1.45em var(--serif);margin:.25em 0 0}
+#schoolCard article p{margin:.85em 0}
+#schoolCard blockquote{border-left:3px solid var(--accent);margin:1em 0;padding:.45em .9em;color:var(--accent);font-weight:700;background:#102342}
+.fileSign{display:grid;color:#b6cee8;font-size:.89em;margin:.92em 0}
+.fileSign b{color:#ffdc93}
+#schoolCard button{color:white;cursor:pointer;border-color:var(--accent)}
+.loadActor{position:absolute;inset:0;display:grid;place-content:center;background:#060b1ccc;z-index:80;color:white;font-size:18px}
+#front #vaultDesc{display:flex;flex-wrap:wrap;gap:.45em;align-items:center}
+#front #vaultDesc>span{flex:1 1 16em}
+#front .vaultActions{flex-wrap:wrap}
+@container(max-width:145px){#front .paged .pickHero span small{display:none}}
+@media(max-width:1100px){#front .paged .pickHero span small{display:none}#front .heroList .pageTurn span{display:none}#front .pickFoot #fighterDetail{font-size:13px}}
+@media(max-width:680px) and (orientation:portrait){
+ #front .heroList>div.paged,#front .vault .vaultGrid.paged{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:6px}
+ #front .heroList{height:clamp(477px,63dvh,650px)}
+ #front .vault .vaultGrid.paged{height:clamp(362px,46dvh,575px)}
+ #front .paged .pickHero span{font-size:13px;padding-top:.92em;padding-bottom:.19em}
+ #front .paged .pickHero i{background-position-y:calc(40cqh - var(--eyepos))!important}
+ #front .heroTitle .fileBtn{font-size:12px;padding:.39em .58em}
+ #front .heroTitle span{white-space:normal;letter-spacing:0;font-size:11px}
+ #front .heroTitle small{display:none}
+ .pageTurn span{display:none}
+ #front .heroList .pageTurn,#front .vault .pageTurn{gap:4px}
+ .pageTurn button{min-width:2.12em;min-height:2.16em}
+ .reroll{top:2.8dvh;left:4vw;bottom:auto;right:auto}
+ #schoolCard[open]{display:block}
+ .fileImage{height:29vw;background-position-y:calc(13vw - var(--eyepos))!important}
+ .fileImage:after{background:linear-gradient(180deg,transparent 69%,#07142a)}
+ #schoolCard article{padding-top:9px}
+ #superGauge{height:max(12px,2.48vw);margin-top:2px}
+}
+@media(orientation:landscape) and (max-height:570px){
+ #front .heroGrid{height:60dvh;min-height:240px}
+ #front .heroList{gap:4px}
+ #front .paged .pickHero span{font-size:12px;padding-top:.95em;padding-bottom:.12em}
+ #front .vault .vaultGrid.paged{height:47dvh;min-height:166px}
+ #front .pageTurn span{display:none}
+ #front .heroList .pageTurn,#front .vault .pageTurn{min-height:24px;font-size:11px}
+ .reroll{bottom:4dvh;font-size:12px}
+ #superGauge{height:12px;margin-top:1px}
+}
+
+@media(max-width:680px) and (orientation:portrait){#front .paged .pickHero i{background-position-y:calc(39cqh - var(--eyepos))!important}}
+
 .guestLocal{color:#dfebfd;text-shadow:0 1px 5px #000;font-weight:600;font-size:clamp(12px,.97vw,17px);text-align:center;line-height:1.45;letter-spacing:.03em;margin-top:1em}
 .officialButtons{display:flex;align-items:center;gap:.51em;justify-content:center;margin-top:1.05em}
 .officialButtons button{display:block;border:1px solid #daeaff9c;border-radius:.45em;color:#f4fbff;text-decoration:none;padding:.65em 1.05em;font-weight:750;background:#071935dc;line-height:1.2;font-size:clamp(14px,1.13vw,19px);white-space:nowrap;box-shadow:0 .23em 1.1em #0002}
