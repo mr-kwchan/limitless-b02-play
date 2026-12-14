@@ -1,14 +1,27 @@
-# 無下限演武場 ｜ 卍慈異聞錄 · V13.1
+# 無下限演武場 ｜ 卍慈異聞錄 · V14.0
 
 [訪客遊玩](https://mr-kwchan.github.io/limitless-b02-play/)　[學生登記或登入](https://mr-kwchan.github.io/limitless-b02-play/#login)　[遊戲管理員登入](https://mr-kwchan.github.io/limitless-b02-play/#admin)
 
 中一《第四個籃框》與中二《零號校對員》共 26 關。故事、自由練習及挑戰模式保留原有進度。選角時按「新增」可集中查看本期 19 位角色和形態，全遊戲合共 66 位。
 
+## 觀看 19 位角色的 114 招
+
+在[招式圖鑑](https://mr-kwchan.github.io/limitless-b02-play/moves.html?v=14.0)點選技能圖案，便可觀看該招的示範。選角時亦可以先點技能，再按「招式預覽」。用下方的按鈕切換招式或重播。若裝置已開啟「減少動態效果」，示範會改為顯示關鍵一格。
+
+- [普通鳴門](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0#roster/naruto)的 Q 召出兩個分身，按住上方向施放可召出四個。查克拉按人數平分，分身會追擊 14 秒。再按 Q 可提早收回查克拉和命中經驗。
+- [九喇嘛鳴門](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0#roster/kurama/E)的 E 召出六個分身。先按 Q 披上外衣，再按 E 可增至八個。分身獨立轉換目標，維持 18 秒。C 可延長四秒。示範已預先開啟外衣。
+- [尼特羅](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0#roster/netero/R)可先用 Q 儲祈願，再按 F 召出百式觀音八秒。E 為下壓，R 為密集連掌，C 改為參乃掌夾擊，V 為零乃掌。祈願滿時九十九乃掌分 15 次結算。
+- [自來也](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0#roster/jiraiya/E)的 E 召出文太 12 秒。文太會自行跳躍、衝擊和吐火，在場時可強化 Q。F 用白髮保護自己，C 以蛤蟆口束縛敵人，集齊火、油、風後可用 V 使出五右衛門。
+- [培因六道](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0#roster/pain/E)可以用 E 將周圍敵人拉近，再按 Q 以自己為中心彈開敵人。R 召喚多頭犬，F 放出光束，C 吸收來襲的能量彈，V 將敵人吸至半空再墜地。
+- [日向](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0#roster/shoyo/V)與[影山](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0#roster/tobio/V)的配合要看好時機。日向先起跳再扣球，影山在托球到達頂點時接快攻。
+
+各招的時長、次數、傷害和連段均為本遊戲設定。雙人快答按答題和連答表現計分，只播放出招演示，不會另計召喚物造成的傷害。
+
 ## 雙人快答
 
-- [同機對戰](https://mr-kwchan.github.io/limitless-b02-play/?v=13.1-local#duel)　兩人分別點按自己一邊的三個選項。鍵盤左方用 A、S、D，右方用 J、K、L。每人每題答一次，毋須控制走位。答對自動出招，兩人都答對時較快者有額外傷害，接近同時作答則不加分。連中三題會使出必殺技。先令對方體力歸零即勝，否則第 12 題後比較體力，體力相同則平手。
-- [跨機對戰](https://mr-kwchan.github.io/limitless-b02-play/?v=13.1-vs#versus)　房主選好英雄、題庫和時限後按「建立房間」。拍檔在另一部裝置選英雄，輸入六位邀請碼，按「加入房間」。房主看見兩位英雄後按「二人就緒，開始」。每人只需按自己裝置上的答案。
-- [合作闖關](https://mr-kwchan.github.io/limitless-b02-play/?v=13.1-team#coop)　開房及加入步驟相同。兩人共用 100 點體力，從籃球場到最後防線共六關，各有 6、8、10、12、14、16 隻魔物。答對可擊退魔物，兩人都答對會合擊，連中三題能額外清怪。漏答或答錯會被反擊，通過一關可回復最多 14 點體力。
+- [同機對戰](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0-local#duel)　兩人分別點按自己一邊的三個選項。鍵盤左方用 A、S、D，右方用 J、K、L。每人每題答一次，毋須控制走位。答對自動出招，兩人都答對時較快者有額外傷害，接近同時作答則不加分。連中三題會使出必殺技。先令對方體力歸零即勝，否則第 12 題後比較體力，體力相同則平手。
+- [跨機對戰](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0-vs#versus)　房主選好英雄、題庫和時限後按「建立房間」。拍檔在另一部裝置選英雄，輸入六位邀請碼，按「加入房間」。房主看見兩位英雄後按「二人就緒，開始」。每人只需按自己裝置上的答案。
+- [合作闖關](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0-team#coop)　開房及加入步驟相同。兩人共用 100 點體力，從籃球場到最後防線共六關，各有 6、8、10、12、14、16 隻魔物。答對可擊退魔物，兩人都答對會合擊，連中三題能額外清怪。漏答或答錯會被反擊，通過一關可回復最多 14 點體力。
 - 可選中一快答、中二快答或角色數學，每題 8、12 或 20 秒。結算時展開「錯題重溫」，兩人可輪流講解解題方法。雙人模式開放全部 66 位英雄，毋須登記，結果不影響故事進度。
 - 兩部裝置請使用同一版本，保持遊戲頁面在前景，邀請碼只交給拍檔。配對等待上限為十分鐘。離房或斷線後請重新開房。跨機模式優先使用 Maths Hub 遊戲室。房主連不到遊戲室時，會改試 PeerJS 直接配對，並以數字開頭的房碼標示。校網須允許 maths-hub.hkrsstpss.workers.dev 的安全 WebSocket，直接配對另需 0.peerjs.com 及 WebRTC。遊戲不要求開啟相機或咪高峰，不會把班別、班號或密碼傳給對手。
 
@@ -41,6 +54,6 @@
 
 ## 校園檔案與戰鬥
 
-- [選角圖鑑](https://mr-kwchan.github.io/limitless-b02-play/#roster/sasuke)每頁八位，按頁碼或 Page Up、Page Down 翻頁。點選「校園檔案」可閱讀人物故事，「必殺預覽」可逐招查看招式和重播動畫。
+- [選角圖鑑](https://mr-kwchan.github.io/limitless-b02-play/#roster/sasuke)每頁八位，按頁碼或 Page Up、Page Down 翻頁。點選「校園檔案」可閱讀人物故事，「招式預覽」可逐招查看招式和重播動畫。
 - 每場必殺計由零開始。命中、格擋和答對波次題目均會儲能。金色必殺計滿 100 後，按對應按鍵或點選星號招式。原有形態及 MP 要求仍然適用。雙人快答會在連續答對三題時自動發動必殺技。
 - 在自由練習中點選畫面上方的場地名稱，可以從 31 種陪練中選擇對手。
