@@ -1933,3 +1933,13 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
 .legacy13 dialog:not([open]){display:none!important}
 .legacy13 dialog[open]{position:fixed!important;inset:0;z-index:1000;margin:auto;box-shadow:0 0 0 120vmax #030818c9;overflow:auto}
 
+@media(orientation:landscape) and (max-height:630px) {
+ #quick13.home13 .bar13{padding:.3em 0}
+ #quick13 .tabs13{margin:.45em 0 .7em}
+ #quick13 .choose13{min-height:clamp(244px,36vw,396px)}
+ #quick13 .rules13,#quick13 .invite13{gap:.68em;padding:1em}
+}
+@supports not (aspect-ratio:1/1){
+ .choose13 .face13{padding-bottom:100%}
+ #front .speech .bust {height:92%;width:42%}
+}
