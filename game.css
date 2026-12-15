@@ -1959,3 +1959,18 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
 .index14{color:#b0ddff;text-decoration:none;border-bottom:1px solid #638db5;white-space:nowrap;padding:.28em .05em}
 .index14:hover,.index14:focus-visible{color:#fff6b0}
 @media(max-width:560px),(max-height:410px){#burstPreview.studio14 footer{gap:.4em;font-size:12px}#burstPreview.studio14 footer button{padding:.48em .55em}}
+
+/* V15 / 校園場地 */
+.fieldTabs{align-items:center;justify-content:flex-start;gap:.52em;padding:.31em 0 .6em}
+.fieldTabs button[data-nav$="Zone"]{width:2.34em;height:2.34em;display:grid;place-items:center;padding:0 0 .1em;color:#e4efff;background:#0d1d36cb;border:1px solid #beddf666;border-radius:50%;font:600 1.08em/1 Verdana,sans-serif;letter-spacing:0}
+.fieldTabs button[data-nav$="Zone"]:hover,.fieldTabs button[data-nav$="Zone"]:focus-visible{border-color:var(--gold);color:var(--gold)}
+.zone15{display:inline-flex;align-items:center;position:relative;background:#0a1b36e6;border-radius:.42em;border:1px solid #abdcff69}
+.zone15 svg{position:absolute;right:.66em;width:1.1em;height:1.1em;color:var(--gold);pointer-events:none}
+#zone15{cursor:pointer;appearance:none;-webkit-appearance:none;border:none;font:inherit;font-weight:800;letter-spacing:.035em;line-height:1.3;background:transparent;padding:.55em 2.35em .55em .86em;color:var(--gold);margin:0}
+#zone15 option{background:#122541;color:#fff}
+#zoneCount15{font-size:.87em;letter-spacing:.08em;padding-left:.48em;white-space:nowrap;color:#c4def3;font-variant-numeric:tabular-nums}
+.fieldThumb img.fieldAtlas15{display:block;width:500%;max-width:none;object-fit:fill;transform:none;scale:1;transition:none}
+.fieldThumb span{max-width:93%;letter-spacing:0}
+@media(max-width:540px){.fieldTabs{gap:.36em;justify-content:space-between}.fieldTabs button[data-nav$="Zone"]{width:2.42em;height:2.42em}#zoneCount15{font-size:.8em;padding:0}#zone15{padding-left:.6em;padding-right:2em;font-size:15px}.fieldThumb span{font-size:.9em}}
+@media(max-width:355px){#zoneCount15{display:none}}
+@media(orientation:landscape) and (max-height:480px){.fieldTabs{padding:0 0 .25em;margin-bottom:.5em}.fieldTabs button[data-nav$="Zone"]{width:2.2em;height:2.2em}#zone15{padding-top:.4em;padding-bottom:.4em}.fieldThumb span{font-size:12px;left:5%}}
