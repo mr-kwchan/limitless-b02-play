@@ -1,27 +1,98 @@
-# 無下限演武場 ｜ 卍慈異聞錄 · V15.0
+# 無下限演武場 ｜ 卍慈異聞錄 · V16.0
 
 [訪客遊玩](https://mr-kwchan.github.io/limitless-b02-play/)　[學生登記或登入](https://mr-kwchan.github.io/limitless-b02-play/#login)　[遊戲管理員登入](https://mr-kwchan.github.io/limitless-b02-play/#admin)
 
+[故事模式](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#story)　[合作闖關](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#coop)　[二人對戰](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#pvp)　[雙人快答](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#duel)　[自由練習](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#fields)　[數學重溫站](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#review)
+
+## 校慶短片開拍
+
+記分牌多了四分，片尾卻少了一個名字。中一《臨記都有份》和中二《零號的七秒》共 26 關。選角後，你會跟其他角色和老師一起拍校慶短片。每關第三頁有兩個選擇，各有不同回應和尾聲。選 A 開場無敵 8 秒，選 B 額外儲 45 點必殺。未選就按「略過劇情」會走 A 線。原有故事進度、角色及帳戶沿用。
+
+- **第一次玩建議選「入門」。** 戰鬥前先幫劇組解一道題。答題時不限時，戰鬥會暫停。按住普攻會自動走近對手，操作方向可自行走位。
+- 換場時，你選用的角色會出一道招式題。答對後必殺全滿，下一擊加倍。用一次青色光圈標記的招式，可再獲 3 秒無敵和 60 MP。部分招式仍需符合角色的發動條件。
+- 最後一擊前要解開本課的數學題。部分題目要輸入數值或畫圖。按「±」可切換正負號。答對後敵人會暫停行動，請把握時間完成最後一擊。
+- 每次答對可提高 25% 傷害。首次答對有額外回復與必殺獎勵，使用提示亦可取得。答錯後先看解法，再挑戰新題。結算時可重溫失手的題目。
+
+中三至中六及 M2 目前只有預告。依次為《斜路寄來的信》《倒飛的最後一球》《圓桌外的證人》《畢業禮抽中兩次》及《第零秒的導演》。選故事模式上方的年級可讀到各篇線索。
+
+<details>
+<summary>教師用對照表 · 26 關的戰鬥場地及例題（含解答）</summary>
+
+| 年級及關卡 | 故事 | 第一戰 → 第二戰 | 本關例題重點 |
+| --- | --- | --- | --- |
+| 中一 · 1 | 第四個籃框 | 藍白教學樓 → 籃球場 | 一球兩分加兩球三分是 2＋2×3＝8。加上括號會改變運算次序。 |
+| 中一 · 2 | 負三樓的外賣 | 石級看台 → 露天看台 | 先定原點與正方向。−3＋5＝2，減去負數等於加上它的相反數。 |
+| 中一 · 3 | 老師欠我七秒 | 三樓課室外 → 課室 | x＋4＝11，等式兩邊同減 4 得 x＝7。代入原式可驗算。 |
+| 中一 · 4 | 十三個人扮靜 | 有蓋操場內側 → 有蓋操場 | 從第 1 拍的 4 位開始，每拍加 3 位。第 n 拍有 4＋3(n−1)＝3n＋1 位。 |
+| 中一 · 5 | 天才的縮水午餐 | 天窗藝廊 → AI 創作室 | 20 格減至 15 格，減幅為 5÷20＝25%。回升至 20 格，增幅為 5÷15＝⅓。 |
+| 中一 · 6 | 飯盒有幾多面 | 白櫃展廊 → 咖啡室 | 長方體有 6 個面、12 條棱和 8 個頂點。逐面數棱會重複，每條棱都屬於兩個面。 |
+| 中一 · 7 | 一塊布兩位主角 | 禮堂外廊 → 排練舞台 | 三角形面積＝底×垂直高÷2。底 6 米、垂直高 4 米，面積為 12 平方米。 |
+| 中一 · 8 | 借書證左右調轉 | 山水閱讀角 → 藍白圖書館 | 關於 y 軸反射時，橫坐標變號，縱坐標不變。（3，2）對應（−3，2）。 |
+| 中一 · 9 | 失蹤的兩票 | 課室作品廊 → 學生作品展區 | 列出類別後，逐項記下出現次數。紅、藍、金的頻數是 3、1、1，合計 5 票。 |
+| 中一 · 10 | 兩條線鬧交 | 山邊小球場 → 露天操場 | 若兩直線平行，同位角相等。直線移動後須先檢查平行條件，才可沿用 65°。 |
+| 中一 · 11 | 冒牌貨的影子 | 操場器材角 → 體操練習區 | 三對對應邊的比都等於 2，兩三角形相似。大小不同，所以不全等。 |
+| 中一 · 12 | 四千粒星的預算 | 校園小農圃 → 樹蔭小徑 | 19×21 約為 20×20＝400。精確值為 399，估算可以先揭穿相差十倍的錯誤。 |
+| 中一 · 13 | 第四百聲掌聲 | 四樓天井 → 校舍天台 | 0.0478 的首兩位有效數字是 4、7。下一位是 8，進位後約為 0.048。 |
+| 中二 · 14 | 插班生有家長鬚 | 四樓升降機口 → 玻璃梯間 | 捨入至 0.001 米，顯示 0.048 米即 0.0475 米 ≤ 原長 ＜ 0.0485 米。 |
+| 中二 · 15 | 天才唔准剪邊 | 同理心長廊 → 自學中心 | 提出公因式 x，得 x²＋2x＝x（x＋2）。取 x＝3 驗算，兩邊皆為 15。 |
+| 中二 · 16 | 獎狀欠四角 | 榮譽獎盃廊 → 數學展廊 | 恆等式（x＋2）²≡x²＋4x＋4 對所有實數 x 成立。四角合共 4 格。 |
+| 中二 · 17 | 咪高峰係證人 | 骰子遊戲牆 → 自學中心接待處 | 等速播放時 L＝vt。速率 v 不為零，兩邊同除以 v，得 t＝L÷v。 |
+| 中二 · 18 | 魚蛋有不在場證明 | 茶水間暮色 → 小食部 | 魚蛋 x 串、奶 y 盒。x＋y＝7，3x＋4y＝24。唯一解為 x＝4、y＝3。 |
+| 中二 · 19 | 倒轉個因為 | 迴旋梯龍門 → 兩場之間 | 同一截線下，一對同位角相等可證兩線平行。三角形餘角為 180°−65°−55°＝60°。 |
+| 中二 · 20 | 遲一秒的主角 | 感恩小站 → 二樓窗畔 | 每組含下限、不含上限。首三組累積頻數為 3＋5＋4＝12，剛好 60 秒屬第四組。 |
+| 中二 · 21 | 老師變咗隻鴨 | 青欄石階 → 樹影樓梯 | 等時下帶長與速率成正比。120÷60＝2，180÷60＝3，速率比為 2：3。 |
+| 中二 · 22 | 零號試鏡 | 天馬壁畫 → 海洋壁畫廊 | 等腰三角形頂角 40°，兩底角各 70°。兩三角形以 AA 判相似，對應長度比為 2：1。 |
+| 中二 · 23 | 禮堂沒有門 | 窗邊六角凳 → 學校禮堂 | 正六邊形內角和為（6−2）×180°＝720°，每個內角 120°，每次轉的外角為 60°。 |
+| 中二 · 24 | 兜路都有功勞 | 球場雙門 → 藍天壁畫角 | 直角三角形的斜邊長是 √（6²＋8²）＝10 米。沿兩直角邊走則共 14 米。 |
+| 中二 · 25 | 第四球倒着飛 | 俯瞰綠場 → 第四個籃框 | 相對於仰角 θ，tan θ＝對邊÷鄰邊＝3÷4。因此水平走 8 米，光線升高 6 米。 |
+| 中二 · 26 | 片尾請留步 | 放學大堂 → 圖書館 | 120° 佔全圓三分之一。半徑 6 厘米時，弧長 4π 厘米，扇形面積 12π 平方厘米。 |
+
+</details>
+
+## 合作闖關與二人對戰
+
+在主選單直接選「合作闖關」或「二人對戰」，兩個模式都直接操控角色走位及發動招式。
+
+- **合作闖關**可選 1 至 8 人隊伍。未有同學加入的位置可由 AI 補上。選擇起點和難度，由《失蹤的哨子》走到《拒絕下課的鐘》，五關共 20 區。也可另選「生存」，挑戰無盡波次。
+- 清場見到 GO 後向右走。用普攻打破藍色晶體救出同學。靠近倒下的隊友兩秒可救起對方。牛奶回復體力，果汁回復能量，星星儲必殺。和隊友交替擊中同一目標三次，每次相隔不多於 1.4 秒，全隊可回復能量及必殺值。
+- 第四關留意兩名頭目合體，第五關是天台三連戰。按 F6 集合、F7 留守、F8 進攻，也可以點畫面上的指令。
+- **二人對戰**可選電腦對手、同機雙人或跨機對戰。先擊倒對手的一方勝出，120 秒後仍未分勝負就比較剩餘體力。
+
+### 跨機開房
+
+1. 兩邊用同一版本，打開相同模式。房主選「跨機開房」，選好英雄和場地，按「建立房間」。
+2. 同學選「加入房間」，輸入房主畫面上的六位數字邀請碼。房碼只交給參加者。
+3. 房主確認人齊後按「開始闖關」或「開始對戰」。所有裝置載入完成後一起倒數。保持遊戲在前景。
+4. 合作中途有同學離開，AI 會代打。房主離線後需要重新開房。動作模式使用 PeerJS 配對和 WebRTC 連線，校網限制或裝置效能會影響連線。連不上時可先試同機雙人。
+
+### 動作模式按鍵
+
+| 操作 | 單人、跨機或同機 1P | 同機 2P |
+| --- | --- | --- |
+| 移動 | W A S D | 方向鍵 |
+| 跳躍、衝刺 | 空白、左 Shift | O、I |
+| 格擋、普攻 | K、J | L、分號 |
+| 招式 | Q E R F C V | 7 8 9 0 − = |
+| 追加招式 | Z X | [ ] |
+
+平板拖動圓盤走位，點選招式圖案出招。用同一部平板雙人遊玩時請橫放。舊機在大型隊伍中會簡化部分隊友的動作，保留自己的角色動作。
+
 ## 校園實景巡遊
 
-[自由練習選場](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#fields)現有 60 個場地。45 幅新畫把 180 張校園相片按地點和視角分組，使用分區選單或左右箭頭切換，每區五個場地。按「查看全圖」可逐幅欣賞，按「選擇角色」可直接入場。戰鬥中可在上方場地選單更換地點。
+[自由練習選場](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#fields)現有 60 個場地。其中 45 幅場景圖把 180 張校園相片按地點和視角分組，使用分區選單或左右箭頭切換，每區五個場地。按「查看全圖」可逐幅欣賞，按「選擇角色」可直接入場。戰鬥中可在上方場地選單更換地點。 新舊佈景按用途分為 12 區，場地編號不變。
 
-- 自學與藝廊　[B21 晨光樓梯](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B21)　[B22 同理心長廊](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B22)　[B23 自學中心](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B23)　[B24 自學中心接待處](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B24)　[B25 天窗藝廊](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B25)
-- 大堂與操場　[B26 白櫃展廊](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B26)　[B27 聖誕大堂](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B27)　[B28 榮譽獎盃廊](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B28)　[B29 有蓋操場內側](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B29)　[B30 球場雙門](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B30)
-- 球場與看台　[B31 藍白教學樓](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B31)　[B32 山邊小球場](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B32)　[B33 迴旋梯龍門](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B33)　[B34 石級看台](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B34)　[B35 第四個籃框](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B35)
-- 花園與球架　[B36 兩場之間](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B36)　[B37 棕櫚球架](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B37)　[B38 校園小農圃](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B38)　[B39 樹蔭小徑](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B39)　[B40 藍天壁畫角](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B40)
-- 器材與升降機　[B41 操場器材角](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B41)　[B42 青欄石階](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B42)　[B43 大堂升降機](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B43)　[B44 銀色升降機](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B44)　[B45 四樓升降機口](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B45)
-- 高層小站　[B46 窗邊六角凳](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B46)　[B47 骰子遊戲牆](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B47)　[B48 四樓天井](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B48)　[B49 玻璃梯間](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B49)　[B50 感恩小站](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B50)
-- 閱讀與圖書館　[B51 山水閱讀角](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B51)　[B52 天馬壁畫](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B52)　[B53 俯瞰綠場](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B53)　[B54 三樓課室外](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B54)　[B55 藍白圖書館](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B55)
-- 二樓與外廊　[B56 樹影樓梯](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B56)　[B57 課室作品廊](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B57)　[B58 禮堂外廊](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B58)　[B59 海洋壁畫廊](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B59)　[B60 二樓窗畔](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B60)
-- 禮堂與歸途　[B61 禮堂門前](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B61)　[B62 田野壁畫廊](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B62)　[B63 氣球樓梯](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B63)　[B64 放學大堂](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B64)　[B65 茶水間暮色](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B65)
-- 經典校園　[B16 學校禮堂](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B16)　[B17 露天操場](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B17)　[B18 體操練習區](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B18)　[B19 小食部](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B19)　[B20 數學展廊](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B20)
-- 故事場地 Ⅰ　[B02 籃球場](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B02)　[B03 露天看台](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B03)　[B05 課室](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B05)　[B04 有蓋操場](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B04)　[B06 AI 創作室](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B06)
-- 故事場地 Ⅱ　[B07 咖啡室](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B07)　[B08 排練舞台](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B08)　[B14 圖書館](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B14)　[B09 學生作品展區](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B09)　[B15 校舍天台](https://mr-kwchan.github.io/limitless-b02-play/?v=15.0#B15)
-
-## 故事和角色
-
-中一《第四個籃框》與中二《零號校對員》共 26 關。故事、自由練習及挑戰模式保留原有進度。選角時按「新增」可集中查看 V14 新增嘅 19 位角色和形態，全遊戲合共 66 位。
+- 課室與自學　[B05 課室](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B05)　[B54 三樓課室外](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B54)　[B23 自學中心](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B23)　[B24 自學中心接待處](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B24)　[B06 AI 創作室](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B06)
+- 書海與窗畔　[B14 圖書館](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B14)　[B55 藍白圖書館](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B55)　[B51 山水閱讀角](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B51)　[B46 窗邊六角凳](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B46)　[B60 二樓窗畔](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B60)
+- 作品與數學展　[B09 學生作品展區](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B09)　[B57 課室作品廊](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B57)　[B26 白櫃展廊](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B26)　[B20 數學展廊](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B20)　[B47 骰子遊戲牆](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B47)
+- 壁畫與藝廊　[B25 天窗藝廊](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B25)　[B40 藍天壁畫角](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B40)　[B52 天馬壁畫](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B52)　[B59 海洋壁畫廊](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B59)　[B62 田野壁畫廊](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B62)
+- 舞台與禮堂　[B58 禮堂外廊](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B58)　[B61 禮堂門前](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B61)　[B16 學校禮堂](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B16)　[B08 排練舞台](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B08)　[B28 榮譽獎盃廊](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B28)
+- 大堂與心意牆　[B27 聖誕大堂](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B27)　[B64 放學大堂](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B64)　[B22 同理心長廊](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B22)　[B50 感恩小站](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B50)　[B43 大堂升降機](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B43)
+- 樓梯與石級　[B21 晨光樓梯](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B21)　[B42 青欄石階](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B42)　[B49 玻璃梯間](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B49)　[B56 樹影樓梯](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B56)　[B63 氣球樓梯](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B63)
+- 高層與天台　[B44 銀色升降機](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B44)　[B45 四樓升降機口](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B45)　[B48 四樓天井](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B48)　[B53 俯瞰綠場](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B53)　[B15 校舍天台](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B15)
+- 小息與花園　[B07 咖啡室](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B07)　[B19 小食部](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B19)　[B65 茶水間暮色](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B65)　[B38 校園小農圃](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B38)　[B39 樹蔭小徑](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B39)
+- 操場與體操　[B04 有蓋操場](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B04)　[B29 有蓋操場內側](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B29)　[B18 體操練習區](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B18)　[B41 操場器材角](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B41)　[B30 球場雙門](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B30)
+- 籃球與看台　[B02 籃球場](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B02)　[B35 第四個籃框](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B35)　[B37 棕櫚球架](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B37)　[B03 露天看台](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B03)　[B34 石級看台](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B34)
+- 露天運動場　[B17 露天操場](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B17)　[B31 藍白教學樓](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B31)　[B32 山邊小球場](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B32)　[B33 迴旋梯龍門](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B33)　[B36 兩場之間](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#B36)
 
 ## 觀看 19 位角色的 114 招
 
@@ -38,9 +109,8 @@
 
 ## 雙人快答
 
-- [同機對戰](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0-local#duel)　兩人分別點按自己一邊的三個選項。鍵盤左方用 A、S、D，右方用 J、K、L。每人每題答一次，毋須控制走位。答對自動出招，兩人都答對時較快者有額外傷害，接近同時作答則不加分。連中三題會使出必殺技。先令對方體力歸零即勝，否則第 12 題後比較體力，體力相同則平手。
-- [跨機對戰](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0-vs#versus)　房主選好英雄、題庫和時限後按「建立房間」。拍檔在另一部裝置選英雄，輸入六位邀請碼，按「加入房間」。房主看見兩位英雄後按「二人就緒，開始」。每人只需按自己裝置上的答案。
-- [合作闖關](https://mr-kwchan.github.io/limitless-b02-play/?v=14.0-team#coop)　開房及加入步驟相同。兩人共用 100 點體力，從籃球場到最後防線共六關，各有 6、8、10、12、14、16 隻魔物。答對可擊退魔物，兩人都答對會合擊，連中三題能額外清怪。漏答或答錯會被反擊，通過一關可回復最多 14 點體力。
+- [同機快答](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#duel)　兩人分別點按自己一邊的三個選項。鍵盤左方用 A、S、D，右方用 J、K、L。每人每題答一次，毋須控制走位。答對自動出招，兩人都答對時較快者有額外傷害，接近同時作答則不加分。連中三題會使出必殺技。先令對方體力歸零即勝，否則第 12 題後比較體力，體力相同則平手。
+- [跨機快答](https://mr-kwchan.github.io/limitless-b02-play/?v=16.0#versus)　房主選好英雄、題庫和時限後按「建立房間」。拍檔在另一部裝置選英雄，輸入六位邀請碼，按「加入房間」。房主看見兩位英雄後按「二人就緒，開始」。每人只需按自己裝置上的答案。
 - 可選中一快答、中二快答或角色數學，每題 8、12 或 20 秒。結算時展開「錯題重溫」，兩人可輪流講解解題方法。雙人模式開放全部 66 位英雄，毋須登記，結果不影響故事進度。
 - 兩部裝置請使用同一版本，保持遊戲頁面在前景，邀請碼只交給拍檔。配對等待上限為十分鐘。離房或斷線後請重新開房。跨機模式優先使用 Maths Hub 遊戲室。房主連不到遊戲室時，會改試 PeerJS 直接配對，並以數字開頭的房碼標示。校網須允許 maths-hub.hkrsstpss.workers.dev 的安全 WebSocket，直接配對另需 0.peerjs.com 及 WebRTC。遊戲不要求開啟相機或咪高峰，不會把班別、班號或密碼傳給對手。
 
@@ -74,5 +144,5 @@
 ## 校園檔案與戰鬥
 
 - [選角圖鑑](https://mr-kwchan.github.io/limitless-b02-play/#roster/sasuke)每頁八位，按頁碼或 Page Up、Page Down 翻頁。點選「校園檔案」可閱讀人物故事，「招式預覽」可逐招查看招式和重播動畫。
-- 每場必殺計由零開始。命中、格擋和答對波次題目均會儲能。金色必殺計滿 100 後，按對應按鍵或點選星號招式。原有形態及 MP 要求仍然適用。雙人快答會在連續答對三題時自動發動必殺技。
+- 命中、格擋和答對故事題目均會儲能。金色必殺計滿 100 後，按對應按鍵或點選星號招式。原有形態及 MP 要求仍然適用。雙人快答會在連續答對三題時自動發動必殺技。
 - 在自由練習中點選畫面上方的場地名稱，可以從 31 種陪練中選擇對手。
