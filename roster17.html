@@ -1,0 +1,586 @@
+<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d1c"><meta name="referrer" content="no-referrer"><title>角色圖鑑｜無下限演武場</title><style>
+:root{color-scheme:dark;--ink:#080d1c;--cyan:#91f6ff;--gold:#ffdd94;--text:#f3f8ff;--muted:#a9bcd5;--line:#283650;--accent:var(--cyan);--top:68px;--side:258px;--g:clamp(16px,1.8vw,32px);--page:1650px;--radius:12px;font:16px/1.55 "PingFang HK","Noto Sans HK","Microsoft JhengHei","Noto Sans CJK HK",sans-serif;color:var(--text);background:var(--ink)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse 75% 64% at 70% 0%,#162542,transparent),var(--ink);min-height:100vh}
+a,button,input,select{font:inherit;color:inherit}
+a{color:var(--cyan);text-underline-offset:4px}
+button,a,select,summary{cursor:pointer;touch-action:manipulation}
+button{border:0;background:none;padding:0}
+button:disabled{cursor:default;opacity:.44}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+button:hover:not(:disabled),a:hover{filter:brightness(1.16)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus:not(:focus-visible){outline:none}
+b,strong,h1,h2,h3{font-weight:850}
+[hidden]{display:none!important}
+h1,h2,h3,p,blockquote{margin:0}
+.small{font-size:.82rem;color:var(--muted)}
+.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-weight:700;letter-spacing:.07em}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.hide-main{position:absolute;left:-100vw}
+.hide-main:focus{left:1rem;top:1rem;z-index:30;background:#000;padding:8px}
+header{background:#080f20f5;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:12;box-shadow:0 5px 28px #04071433}
+header>div{height:var(--top);max-width:var(--page);margin:auto;padding:0 var(--g);display:flex;align-items:center;gap:15px}
+.brand{text-decoration:none;color:white;font-size:1.2rem;font-weight:900;display:flex;align-items:center;gap:9px;letter-spacing:.04em}
+.brand strong{font:bold italic 43px/1 Arial,sans-serif;color:var(--cyan);text-shadow:0 0 12px #04aee199;transform:skewX(-10deg);margin-top:-6px}
+.hdtitle{padding-left:17px;border-left:1px solid #41506c;font-size:1.06rem;letter-spacing:.1em}
+.vol{color:var(--gold);font-size:.8rem;letter-spacing:.12em}
+.go{display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;border:1px solid #496178;background:#101c31;border-radius:7px;text-decoration:none;color:var(--text);font-weight:760;font-size:.9rem;white-space:nowrap}
+.go span{font:700 17px/1 Arial,sans-serif;color:var(--cyan)}
+.go:hover{border-color:var(--cyan)}
+#menu,#close{display:none}
+#book{display:grid;grid-template-columns:var(--side) minmax(0,1fr);margin:0 auto;max-width:var(--page)}
+aside{position:sticky;top:calc(var(--top) + 1px);height:calc(100vh - var(--top) - 1px);height:calc(100dvh - var(--top) - 1px);background:#0a1122;border-inline:1px solid #22314b;min-width:0;z-index:11;display:flex;flex-direction:column}
+.tools{padding:19px 15px 14px;display:grid;gap:10px;border-bottom:1px solid var(--line)}
+.tools h2{font-size:1.06rem}
+#total{font-size:.78rem;color:var(--muted)}
+input,select{width:100%;border:1px solid #344461;border-radius:7px;padding:8px 10px;background:#0e1a31;font-size:.9rem;min-height:41px}
+input{background:#050b19}
+input::placeholder{color:#91a7c3}
+input:focus,select:focus{border-color:var(--cyan)}
+#tiles{overflow:auto;scrollbar-width:thin;scrollbar-color:#354662 transparent;overscroll-behavior:contain;flex:1;padding:0 12px 20px}
+#tiles h3{font-size:.8rem;color:var(--muted);padding:16px 0 8px;letter-spacing:.1em}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile{background:#111d33;border-radius:7px;overflow:hidden;display:block;position:relative;border:1px solid #273958;text-align:center;color:#dce7f8;text-decoration:none}
+.tile::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none}
+.tile:hover{border-color:#88bbdf}
+.tile[aria-current]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,#050a18);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 22%,transparent)}
+.tile[aria-current]::after{box-shadow:inset 0 0 0 1px var(--accent)}
+.tile span{display:block;font-size:.77rem;line-height:1.4;font-weight:780;padding:4px 0 5px;white-space:nowrap}
+.face{display:block;aspect-ratio:1.16;background-repeat:no-repeat}
+#empty{margin-top:24px;text-align:center}
+#clear{color:var(--cyan);margin-top:12px;text-decoration:underline;text-underline-offset:5px}
+main{padding:18px var(--g) 30px;min-width:0}
+main:focus{outline:0}
+.path{min-height:37px;margin-bottom:14px;gap:10px}
+.path h2{font-size:.98rem;color:#d6e3fb;font-weight:760}
+.path .num{color:var(--accent);font-size:.84rem}
+.path .sep{width:1px;height:14px;background:#475b77;display:inline-block}
+#arrow{display:flex;align-items:center;gap:7px}
+#arrow small{font-size:.76rem;color:var(--muted);margin-right:3px}
+.arrow{border:1px solid #40516a;background:#121f35;border-radius:7px;display:grid;place-items:center;height:36px;width:39px;font:500 26px/1 Arial}
+.layout{display:grid;gap:clamp(14px,1.45vw,26px);grid-template-columns:minmax(0, .95fr) minmax(0,1.16fr);align-items:start}
+.left,.right{min-width:0}
+.panel{border:1px solid #30445e;border-radius:var(--radius);background:linear-gradient(140deg,#112039 2%,#0b1426 95%);overflow:hidden}
+.art{position:relative;display:grid;grid-template-columns:49% 51%;align-content:stretch;isolation:isolate;min-height:clamp(315px,25vw,386px);background:linear-gradient(150deg,#1a2a45,#0a1527);overflow:hidden;container-type:inline-size}
+.art:before{position:absolute;content:"";inset:0;background:linear-gradient(115deg,#080f22fa 0%,#091021ef 24%,#09112556 57%,#0a102017 100%),linear-gradient(0deg,#060f23e0,transparent 28%);z-index:-2}
+.art:after{position:absolute;content:"";inset:0;background:radial-gradient(ellipse 55% 70% at 76% 65%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 94%);z-index:-2}
+.ghost{position:absolute;inset:0 0 0 auto;height:100%;width:auto;aspect-ratio:1;opacity:.39;z-index:-3;mask-image:linear-gradient(90deg,transparent 0%,#000 62%);filter:saturate(.82)}
+.under{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,#050e21c7 0%,transparent 48%)}
+.intro{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px 0 34px min(22px,4.6cqw);z-index:2;text-wrap:pretty;text-shadow:0 1px 7px #030614}
+.english{color:var(--accent);font-size:clamp(.68rem,2.75cqw,.93rem);letter-spacing:.13em;text-transform:uppercase}
+h1{letter-spacing:.03em;font-size:clamp(1.65rem,8.3cqw,3.1rem);line-height:1.2;margin:6px 0 10px;text-wrap:balance;word-break:keep-all}
+h1.long{font-size:clamp(1.36rem,6.6cqw,2.5rem);word-break:normal}
+h1 .surname{font-size:.82em;margin-top:.14em;color:white}
+h1 span{display:block;font-size:.56em;margin-top:.38em;letter-spacing:.06em;color:#c0cfe5}
+.role{font-size:clamp(.78rem,3.1cqw,1rem);font-weight:650;color:#dce6fc}
+.quote{font-weight:650;line-height:1.72;margin-top:20px;padding-left:11px;border-left:2px solid var(--accent);color:#bfd0e9;font-size:clamp(.84rem,3.3cqw,1.05rem)}
+.pose{display:block;position:absolute;left:74%;top:49%;translate:-50% -50%;background-repeat:no-repeat;filter:drop-shadow(0 12px 8px #040818b5);pointer-events:none;z-index:1}
+.artfx{position:absolute;display:block;aspect-ratio:1;width:min(65%,330px);left:69%;top:48%;translate:-50% -50%;mix-blend-mode:screen;filter:saturate(1.1);opacity:.88;mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+.view{display:flex;align-items:center;justify-content:space-between;position:absolute;inset:auto 10px 9px 12px;z-index:3;gap:6px}
+#status{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.75rem;font-weight:750;letter-spacing:.05em;color:var(--accent);text-shadow:1px 1px 5px #000}
+.reset,.maximise{background:#081324d6;border:1px solid #8199b48c;color:#e6f1ff;font-size:.75rem;font-weight:750;line-height:1.2;padding:6px 9px;border-radius:6px}
+.maximise{margin-left:auto}
+.reset:hover,.maximise:hover{background:#193253}
+.bio{padding:17px clamp(14px,1.5vw,24px) 20px;border-top:1px solid var(--line)}
+.bio h2{font-size:1.18rem;letter-spacing:.03em;margin-bottom:5px}
+.bio p,.gear p{font-size:.92rem;color:#c8d8ed;line-height:1.62}
+.info{border-block:1px solid var(--line);margin:15px 0;padding:13px 0}
+.label{font-size:.82rem;letter-spacing:.08em;color:var(--accent);font-weight:850}
+.info b{font-size:.86rem;color:#e3ecfa}
+.info .row{margin-bottom:4px;gap:10px}
+.combo{gap:6px;flex-wrap:wrap}
+.combo .label{margin-right:6px;color:var(--gold)}
+.combo .joint{font:bold 16px Arial;color:#8197b8}
+kbd,.key{display:grid;place-items:center;min-width:30px;min-height:30px;font:750 1rem/1.15 "SFMono-Regular",Consolas,monospace;color:#eff6ff;border:1px solid #637897;border-bottom-width:3px;background:linear-gradient(180deg,#233450,#111c30);border-radius:6px}
+.route:hover kbd,.route.now kbd{background:var(--accent);border-color:var(--accent);color:#040f20}
+#play{margin-left:auto;padding:6px 9px;color:var(--gold);border:1px solid #8f7855;border-radius:5px;font-size:.82rem;letter-spacing:.02em;font-weight:850}
+#play[aria-pressed=true]{color:#151b29;background:var(--gold)}
+#routeText{color:#acbfd8;font-size:.8rem;margin-top:8px;min-height:1.6em}
+.gear{margin-bottom:15px;padding:13px 14px 10px;background:linear-gradient(110deg,#172133,#0e192b)}
+.gear h2{font-size:.94rem;color:var(--gold)}
+.gear p{font-size:.8rem;margin-top:6px}
+.gear .row{gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.gear #held{font-size:.86rem;color:var(--accent);font-weight:800}
+#forms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.form{display:block;text-align:center;color:#c6d3e5;border:1px solid #364762;background:#101b31;border-radius:7px;text-decoration:none;font-weight:750;font-size:.82rem;padding:4px;min-width:0;line-height:1.25}
+.form[aria-current]{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,#11192a)}
+.form:hover{border-color:var(--accent)}
+.form .gearPic{display:block;width:44px;aspect-ratio:1;background-repeat:no-repeat;border-radius:5px;flex-shrink:0}
+.form b,.form small{display:block}
+.form small{font-size:.7rem;font-weight:600;margin-top:3px;color:#a9bed7}
+.form label{display:block;font-size:.69rem;color:var(--muted);cursor:pointer}
+.form>span{display:flex;gap:6px;align-items:center;position:relative;text-align:left}
+.form em{font-style:normal;position:absolute;top:-4px;left:-4px;font:800 .69rem/1.4 monospace;background:#0e192cf0;color:var(--gold);min-width:15px;text-align:center;border-radius:4px}
+.right{padding-top:1px}
+.right h2{font-size:1.08rem;letter-spacing:.1em}
+.movehead{padding:0 1px 12px;gap:8px}
+.movehead .small{font-size:.79rem}
+.preview{background:var(--cyan);color:#071426;font-size:.87rem;border-color:var(--cyan);padding:7px 13px;min-height:38px}
+.preview span{color:#071426;font-size:14px}
+.skill{display:grid;align-items:center;grid-template-columns:32px 56px minmax(0,1fr);gap:13px;text-align:left;color:#f5f8ff;width:100%;padding:13px 15px;border-bottom:1px solid #293954;position:relative}
+.skill:last-child{border:0}
+.skill:hover{background:#152844}
+.skill:focus-visible{outline-offset:-3px}
+.skill[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 14%,#0b1631),#111f35);box-shadow:inset 3px 0 var(--accent)}
+.skill[aria-pressed=true] .key{border-color:var(--accent);color:var(--accent)}
+.icon{display:block;aspect-ratio:1;background-repeat:no-repeat;background-color:#000;border:1px solid #354865;border-radius:12px;background-clip:padding-box;box-shadow:0 4px 14px #03091870}
+.movegrid{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.skill .title{font-size:1rem;letter-spacing:.03em;font-weight:850}
+.skill:last-child .title,.skill:last-child .key{color:var(--gold)}
+.kind{font-size:.73rem;color:#9eb5cf}
+.skill .desc{display:block;color:#c1d1e8;font-size:.87rem;line-height:1.55;margin-top:3px}
+.stats{font-size:.76rem;color:#93cde4;font-weight:700;white-space:nowrap;margin-left:auto;font-variant-numeric:tabular-nums}
+.jp{display:block;font-size:.78rem;color:var(--accent);line-height:1.35;margin-top:4px}
+.details{margin-top:12px;color:var(--muted);font-size:.83rem;border-block:1px solid #26364c}
+summary{padding:12px 1px;font-weight:750}
+.details a{display:inline-block;margin:9px 12px 14px 0}
+.details p{margin:0 0 5px}
+.note{font-size:.77rem;color:#98adc9;margin:10px 2px 0}
+#hint{display:none}
+dialog{background:#0e192d;border:1px solid #3b5072;border-radius:17px;color:inherit;padding:0;width:min(calc(100vw - 26px),760px);max-height:95dvh;overflow:auto;box-shadow:0 15px 60px #0008}
+dialog::backdrop{background:#020817d9;backdrop-filter:blur(5px)}
+dialog header{padding:9px 16px;display:flex;align-items:center;gap:12px}
+dialog footer{padding:13px 16px;border-top:1px solid var(--line)}
+dialog h2{font-size:1rem}
+dialog .art{height:clamp(230px,59dvh,580px);min-height:0}
+dialog .art .pose{left:48%;top:50%}dialog .art.hasmove .pose{left:36%}dialog .art.hasmove .artfx{left:70%;width:min(61%,435px)}
+dialog .artfx{width:min(67%,460px);left:57%;top:50%}
+dialog .ghost{opacity:.22}
+dialog .exit{font-size:1.7rem;line-height:1;width:36px;height:36px}
+dialog .keys{display:flex;gap:7px;justify-content:center}
+dialog .keys button{border:1px solid transparent;flex:0 1 52px;border-radius:7px;color:#bdcce4;font-weight:800;padding:4px;font-size:.79rem}
+dialog .keys button .icon{border-radius:5px}
+dialog .keys button.active{background:#203450;color:var(--accent);border-color:var(--accent)}
+#lensInfo{padding:0 0 10px}
+#lensInfo .skill{padding:0;cursor:default;grid-template-columns:auto 1fr}
+#lensInfo .icon{display:none}
+#lensInfo .skill:hover{background:none}
+#lensInfo .skill:last-child .title{color:white}
+#lensInfo .skill:last-child .key{color:var(--accent)}
+@media(min-width:1420px){
+ :root{--side:290px}
+ .skill{padding:16px 18px;grid-template-columns:34px 62px minmax(0,1fr)}
+ .skill .desc{font-size:.94rem}
+ .skill .title{font-size:1.07rem}
+ .tile span{font-size:.85rem}
+ .bio p{font-size:1rem}
+}
+@media(max-width:1280px){
+ :root{--side:224px;--g:15px}
+ .tile span{font-size:.71rem}
+ #tiles{padding:0 9px 20px}
+ .tools{padding:15px 10px 12px}
+ .skill{grid-template-columns:29px 48px minmax(0,1fr);gap:10px;padding:12px}
+ .movegrid{gap:3px 7px}
+ .form>span{gap:5px}
+ .form .gearPic{width:36px}
+ .form{font-size:.76rem}
+ .form small{font-size:.67rem}
+}
+@media(max-width:1160px){
+ :root{--side:200px;--g:13px}
+ .layout{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:13px}
+ .tile span{font-size:.68rem}
+ .combo{gap:5px}
+ .combo .label{width:100%}
+ .key,kbd{font-size:.9rem;min-width:27px;min-height:29px}
+ .movehead .small{display:none}
+ .form>span{flex-direction:column;text-align:center}
+ .form .gearPic{width:32px}
+ .form small{display:none}
+ .skill{grid-template-columns:28px 43px minmax(0,1fr);gap:9px;padding:12px 10px}
+ .skill .desc{font-size:.83rem}
+ .stats{font-size:.72rem}
+ .kind{display:none}
+}
+@media(min-width:961px) and (min-height:730px){
+ .left{position:sticky;top:calc(var(--top) + 14px)}
+}
+@media(max-width:960px){
+ :root{--top:57px;--g:16px}
+ #book{display:block}
+ #menu,#close{display:flex}
+ #menu{font-weight:800;color:var(--cyan);border:1px solid #476585;padding:7px 10px;border-radius:7px;font-size:.9rem}
+ #close{font-size:1.7rem;line-height:1;width:30px;justify-content:center}
+ aside{position:fixed;inset:calc(var(--top) + 1px) auto 0 0;width:min(420px,93vw);background:#0a1324;box-shadow:15px 10px 50px #0009;display:none}
+ body.open aside{display:flex}
+ body.open{overflow:hidden}
+ body.open #shade{display:block;position:fixed;inset:var(--top) 0 0;background:#030913ce;z-index:10}
+ .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tile span{font-size:.78rem}
+ .art{min-height:288px}
+ .layout{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+ .movehead .small{display:none}
+}
+@media(max-width:775px){
+ :root{--g:14px}
+ .brand{font-size:1rem;gap:5px}
+ .brand strong{font-size:34px}
+ header>div{gap:10px}
+ .hdtitle{font-size:.94rem;padding-left:10px;letter-spacing:0}
+ .vol{display:none}
+ .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+ main{max-width:620px;margin-inline:auto;padding-top:12px}
+ .path{margin-bottom:10px}
+ .art{min-height:clamp(270px,66vw,375px)}
+ .combo .label{width:auto}
+ .movehead .small{display:block}
+ .skill{grid-template-columns:28px 49px minmax(0,1fr);gap:10px;padding:14px 12px}
+ .skill .desc{font-size:.89rem}
+ .skill .title{font-size:.98rem}
+ .kind{display:block}
+ #forms{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .form>span{flex-direction:row}
+ .form{font-size:.74rem}
+ .form .gearPic{width:30px}
+ .form>span>span{flex:1}
+ .gear{padding:10px 11px 9px;margin-bottom:12px}
+ .gear p{font-size:.76rem}
+ .gear h2,.gear #held{font-size:.83rem}
+ .bio{padding:14px 15px}
+ .bio h2{font-size:1.03rem}
+ .info{padding:10px 0;margin:11px 0}
+ .bio p{font-size:.88rem}
+ .note{font-size:.79rem}
+ .path h2{font-size:.9rem}
+ #arrow small{display:none}
+ .stats{font-size:.72rem}
+}
+@media(max-width:530px){
+ :root{--g:11px}
+ .brand span,.go.back span,.movehead .small,.kind{display:none}
+ .brand strong{font-size:38px}
+ .hdtitle{display:block;font-size:.86rem;letter-spacing:.02em;padding-left:0;border-left:0}
+ #menu{font-size:.84rem}
+ .go{font-size:.84rem;padding:7px 10px}
+ .path{gap:8px}
+ .form{font-size:.72rem}
+ .gear .row{margin-bottom:7px}
+ .form>span{flex-direction:column;gap:4px}
+ .skill{padding:13px 10px;gap:8px;grid-template-columns:27px 44px 1fr}
+ .skill .desc{font-size:.85rem}
+ .stats{font-size:.71rem}
+ .skill .title{font-size:.93rem}
+ .combo .joint{font-size:12px}
+ #play{font-size:.75rem;padding:7px}
+ .combo{gap:4px}
+ .combo .label{font-size:.78rem;margin-right:3px}
+ .tile span{font-size:.75rem}
+ #lensInfo .skill{grid-template-columns:25px 1fr}
+ dialog .keys{gap:3px}
+ dialog footer{padding:10px}
+ dialog header{padding:9px}
+ .gear #held{font-size:.76rem}
+}
+@media(max-width:370px){
+ :root{--g:9px}
+ .hdtitle{font-size:.76rem}
+ .combo .label{width:100%}
+ .key,kbd{min-width:25px}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .path .num{font-size:.74rem}
+ .skill{grid-template-columns:23px 36px minmax(0,1fr)}
+ .intro{padding-top:13px}
+ .gear h2{font-size:.78rem}
+ .form{padding:4px 1px}
+ .quote{font-size:.77rem}
+ .role{font-size:.73rem}
+}
+@media(max-height:500px){
+ #lens .art{height:47dvh}
+ #lensInfo{display:none}
+ dialog header{padding:2px 10px}
+ dialog footer{padding:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .artfx{animation:reveal .35s ease-out}
+ .pose{animation:reveal .16s ease-out}
+ @keyframes reveal{from{opacity:0}}
+}
+</style></head><body>
+<a href="#main" class="hide-main">跳至角色介紹</a>
+<header><div>
+<a class="brand" href="#sinbad" aria-label="無下限演武場角色圖鑑首頁"><strong>∞</strong><span>無下限演武場</span></a>
+<strong class="hdtitle">角色圖鑑</strong><b class="vol mono">VOL. 17</b>
+<button id="menu" aria-controls="picker" aria-expanded="false">☰ 選角色</button>
+<div class="grow"></div>
+<a class="go back" href="./?v=17.0"><span aria-hidden="true">←</span> 返回遊戲</a>
+</div></header>
+<div id="book">
+<div id="shade" hidden></div>
+<aside aria-label="角色選單" id="picker">
+<div class="tools">
+<div class="row"><h2 class="grow">角色名冊</h2><span id="total" aria-live="polite"></span><button id="close" aria-label="關閉名冊">×</button></div>
+<input type="search" placeholder="角色 / 招式 / 金屬器" id="q" aria-label="搜尋角色、招式或金屬器" autocomplete="off" spellcheck="false">
+<select id="series" aria-label="按作品篩選"><option value="">全部作品</option></select>
+</div>
+<div id="tiles"></div>
+</aside>
+<main tabindex="-1" id="main">
+<div class="path row">
+<span class="num mono" id="number"></span><i class="sep"></i><h2 class="grow" id="source"></h2>
+<div id="arrow"><small>切換角色</small><button class="arrow" data-step="-1" aria-label="上一位角色">‹</button><button class="arrow" data-step="1" aria-label="下一位角色">›</button></div>
+</div>
+<section id="gear" class="panel gear" hidden aria-label="七種全身魔裝">
+<div class="row"><h2>仙巴 · 七件金屬器</h2><b id="held" style="margin-left:auto"></b></div>
+<nav id="forms" aria-label="選擇仙巴形態"></nav>
+<p>按 1 至 7 直選魔裝，按 C 輪換。克羅賽爾再按 C 就會變返本體。</p>
+</section>
+<div class="layout">
+<div class="left panel">
+<div id="stage" class="art">
+<div class="under" id="picture"></div>
+<div class="intro" id="profile"></div>
+<div class="view"><b id="status" aria-live="polite">全身立繪</b><button class="maximise" id="enlarge">放大圖像</button><button class="reset" id="rest">待機</button></div>
+</div>
+<section class="bio" id="bio" aria-label="戰鬥特色"></section>
+</div>
+<section class="right" aria-labelledby="skilltitle">
+<div class="row movehead"><h2 id="skilltitle">招式表</h2><span class="small">點選招式睇動作</span><div class="grow"></div><a class="go preview" target="_blank" rel="noopener"><span aria-hidden="true">▶</span>遊戲內試招</a></div>
+<div id="skills" class="panel"></div>
+<p class="note">J 普攻　V 必殺　·　數值為單人模式嘅基本 MP 消耗同冷卻秒數。</p>
+<details class="details"><summary>改編說明及角色資料來源</summary>
+<p>角色背景及能力參考原作。圖鑑嘅對白、造型、連招、招式效果同數值按《無下限演武場》玩法改編，部分招名同技能由遊戲另行設計。</p>
+<p id="adapt"></p>
+<div id="links"></div></details>
+</section>
+</div>
+</main>
+</div>
+<dialog id="lens" aria-labelledby="lensTitle">
+<header><h2 class="grow" id="lensTitle"></h2><button class="reset" id="lensRest">待機</button><button class="exit" aria-label="關閉大圖">×</button></header>
+<div class="art"><div class="under" id="bigArt"></div></div>
+<footer><div id="lensInfo"></div><div class="keys"></div></footer>
+</dialog><script>(function guide({list,sizes,rects,atlas}){
+ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const keys='JQERFCV', forms=list.filter(r=>r.vessel), base=list.filter(r=>!r.vessel||r.id==='sinbad');
+ const series=Array.from(new Set(list.map(r=>r.series)));
+ const lookup=id=>list.find(r=>r.id===id);
+ const compact=matchMedia('(max-width:775px)'), drawer=matchMedia('(max-width:960px)'), motion=matchMedia('(prefers-reduced-motion:reduce)');
+ const fmt=i=>String(i).padStart(2,'0'), bySeries=$('#series'), search=$('#q'), menu=$('#menu'), body=document.body, lens=$('#lens');
+ const labels={melee:'近戰',summon:'召喚',blink:'瞬移',trap:'陷阱',shot:'遠攻',guard:'防禦',storm:'範圍',dash:'突進',retreat:'後撤',nova:'周身',heal:'回復',beam:'直線',form:'換裝'};
+ const aliases={chrollo:'庫洛洛 團長',nobunaga:'信長哈察馬',feitan:'飛坦',machi:'瑪奇',hisoka:'西索',phinks:'芬克斯',shalnark:'俠客',shizuku:'小滴',pakunoda:'派克諾妲',bonolenov:'剝落列夫',uvogin:'窩金',kortopi:'庫嗶',kalluto:'卡路多',meruem:'梅路艾姆 蟻王',itachi:'宇智波鼬',obito:'宇智波帶土 阿飛',genos:'傑諾斯 杰諾斯',reze:'蕾塞',makima:'瑪奇瑪',kirito:'桐人',asuna:'結城明日奈',sinbad:'辛巴達 辛巴德',baal:'巴爾',illumi:'伊耳謎 伊爾謎'};
+ const sites={'xyz.stars.ne.jp':'獵人角色資料庫','www.animatetimes.com':'Animate Times','www.ntv.co.jp':'日本電視台','hunterxhunter.fandom.com':'Hunterpedia','naruto-official.com':'火影忍者官方網站','naruto.fandom.com':'Narutopedia','onepunchman-anime.net':'一拳超人動畫官網','onepunchman.fandom.com':'One Punch Man Wiki','onepunchman.fingerfun.com':'一拳超人遊戲資料','chainsawman.dog':'鏈鋸人動畫官網','chainsaw-man.fandom.com':'Chainsaw Man Wiki','www.swordart-onlineusa.com':'刀劍神域動畫官網','swordartonline.fandom.com':'Sword Art Online Wiki','www.project-magi.com':'魔奇少年動畫官網','honcierge.jp':'Honcierge','zh.wikipedia.org':'魔奇少年角色列表'};
+ const game=location.protocol==='file:'?'https://mr-kwchan.github.io/limitless-b02-play/':'./';
+ $('.back').href=game+'?v=17.0';
+ let cur=null,move=-1,results=[],timer=0,anim=0,step=-1;
+ function img(name,x,y,w,h){
+   const [W,H]=sizes[name];
+   return 'background-image:url(assets/'+name+'.webp);background-size:'+100*W/w+'% '+100*H/h+'%;background-position:'+(W===w?0:100*x/(W-w))+'% '+(H===h?0:100*y/(H-h))+'%';
+ }
+ function grid(key,x,y,c,r){
+   return 'background-image:url(assets/'+key+'.webp);background-size:'+100*c+'% '+100*r+'%;background-position:'+(c===1?0:100*x/(c-1))+'% '+(r===1?0:100*y/(r-1))+'%';
+ }
+ function face(r){const a=atlas[r.id];return grid(a.face,a.slot%2,a.slot>>1,2,2)}
+ function icon(r,i){const a=atlas[r.id];return grid(a.fx,i,a.fxrow,7,a.rows)}
+ function equip(r,i){
+   return sizes['v17-equip']?grid('v17-equip',i,forms.indexOf(r),4,8):icon(r,5)
+ }
+ function normal(s){return s.normalize('NFKC').toLowerCase().replace(/[\s・·（）()。！、,，「」]/g,'')}
+ function hay(r){return normal([r.name,r.en,r.id,r.short,r.series,r.role,r.style,r.meter,r.vessel,r.jp,aliases[r.id],r.id==='meruem'?'':r.series==='全職獵人'?'幻影旅團':'',...r.moves.map(m=>m[0])].join(' '))}
+ function firstHit(r,q){return !q?-1:r.moves.findIndex((m,i)=>normal(m[0]+(r.jp&&i===1?r.jp.split('／')[0]:r.jp&&i===6?r.jp.split('／')[1]:'')).includes(q))}
+ function drawMenu(){
+   const q=normal(search.value),f=bySeries.value;
+   results=(q||f==='魔奇少年'?list:base).filter(r=>(!f||f===r.series)&&(!q||hay(r).includes(q)));
+   $('#total').textContent=results.length+((q||f==='魔奇少年')?' 項':' 位');
+   $('#tiles').innerHTML=series.map(s=>{
+     const group=results.filter(r=>r.series===s);
+     return !group.length?'':'<h3>'+esc(s)+'</h3><div class="tiles">'+group.map(r=>{
+       const i=firstHit(r,q);
+       return '<a class="tile" href="#'+r.id+(i<0?'':'/'+keys[i])+'" data-id="'+r.id+'" style="--accent:'+r.hue+'" title="'+esc(r.name+' · '+r.style)+'" aria-label="'+esc(r.name)+'"><i class="face" style="'+face(r)+'"></i><span>'+esc(r.short)+'</span></a>'
+     }).join('')+'</div>'
+   }).join('')||'<div id="empty" class="small">搵唔到相符角色。<br><button id="clear">重設搜尋及篩選</button></div>';
+   $('#tiles').scrollTop=0;
+   mark();
+ }
+ function mark(){
+   if(!cur)return;
+   const id=cur.vessel&&!results.includes(cur)?'sinbad':cur.id;
+   all('.tile').forEach(el=>{
+     if(el.dataset.id===id)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')
+   });
+   all('[data-step]').forEach(el=>el.disabled=!results.length||results.length===1&&results[0].id===id);
+ }
+ function reveal(){
+   const el=$('.tile[aria-current]'),panel=$('#tiles');
+   if(el&&panel.clientHeight>0){
+     const a=el.getBoundingClientRect(),b=panel.getBoundingClientRect();
+     if(a.top<b.top||a.bottom>b.bottom)panel.scrollTop+=a.top-b.top-(panel.clientHeight-a.height)/2;
+   }
+ }
+ function toggle(open){
+   open=drawer.matches&&open;
+   body.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));
+   $('#shade').hidden=!open;$('#main').inert=open;
+   if(open){$('#close').focus();reveal()}else if(drawer.matches)menu.focus({preventScroll:true});
+ }
+ function choose(id,i=-1){
+   stop();
+   const hash='#'+id+(i>=0?'/'+keys[i]:'');
+   if(location.hash!==hash)location.hash=hash;
+   else show();
+ }
+ function cycle(dir){
+   if(!results.length)return;
+   let idx=results.indexOf(cur);
+   if(idx<0&&cur.vessel)idx=results.indexOf(lookup('sinbad'));
+   const r=results[idx<0?(dir>0?0:results.length-1):(idx+dir+results.length)%results.length];
+   choose(r.id,firstHit(r,normal(search.value)))
+ }
+ function profile(){
+   const r=cur;
+   let name=esc(r.name).replace(/（(.+?)）/,'<span>（$1）</span>');
+   if(r.name.includes('·')&&r.name.length>5)name=name.split('·')[0]+'<span class="surname">'+name.split('·')[1]+'</span>';
+   if(r.vessel&&r.id!=='sinbad')name=esc(r.name.split('・').pop())+'<span>仙巴・全身魔裝</span>';
+   $('#profile').innerHTML='<small class="english mono">'+esc(r.en)+'</small><h1 class="'+(r.name.split('（')[0].length>5?'long':'')+'">'+name+'</h1><p class="role">'+esc(r.role)+'</p><blockquote class="quote">「'+esc(r.quote)+'」</blockquote>';
+   $('#bio').innerHTML='<h2>'+esc(r.style)+'</h2><p>'+esc(r.detail)+'</p><div class="info"><div class="row"><span class="label">被動效果</span><b>·　'+esc(r.meter)+'　上限 5</b></div><p>'+esc(r.passive)+'</p></div><div class="row combo"><span class="label">推薦連招</span>'+[...r.combo].map(k=>'<button class="route" data-key="'+k+'" title="'+esc(r.moves[keys.indexOf(k)][0])+'"><kbd>'+k+'</kbd></button>').join('<i class="joint">›</i>')+'<button id="play" aria-pressed="false">示範</button></div><p id="routeText"></p>';
+   $('#play').onclick=()=>timer?stop():play();
+   $('#number').textContent='NO. '+fmt(base.indexOf(r.vessel?lookup('sinbad'):r)+1)+' / '+fmt(base.length);
+   $('#source').textContent=r.series;
+   $('#gear').hidden=!r.vessel;
+   if(r.vessel){
+     $('#held').textContent=r.id==='sinbad'?'本體　·　未裝備':'裝備中　·　'+r.vessel;
+     $('#forms').innerHTML=forms.map((f,i)=>'<a href="#'+f.id+'" class="form" '+(f.id===r.id?'aria-current="true"':'')+' title="'+esc(f.vessel+' · '+f.style)+'" aria-label="'+esc((i?i+' ':'')+f.name+' '+f.vessel)+'"><span><i class="gearPic" style="'+equip(f,0)+'"></i><em>'+(i||'')+'</em><span><b>'+esc(i?f.short:'本體')+'</b><small>'+esc(i?f.vessel:'未裝備')+'</small></span></span></a>').join('');
+   }
+   $('#skills').innerHTML=r.moves.map((_,i)=>skill(i,false)).join('');
+   $('.details').open=false;
+   $('#adapt').textContent=r.vessel?'仙巴嘅七種魔裝以原作金屬器為起點，部分形態嘅外觀、屬性同技能係本作想像。':'';
+   const hosts=(r.sources||[]).map(u=>new URL(u).hostname);
+   $('#links').innerHTML=(r.sources||[]).map((u,i)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(sites[hosts[i]]||hosts[i])+(hosts.indexOf(hosts[i])!==hosts.lastIndexOf(hosts[i])?' '+(i+1):'')+' ↗</a>').join('');
+ }
+ function skill(i,plain){
+   const r=cur,[n,desc,kind,range,hits,trait]=r.moves[i];
+   const heavy=['phinks','uvogin','metalknight','franklin','meruem','crocell'].includes(r.id);
+   const cost=!i||kind==='form'?0:[0,13,16,21,26,22,47][i]+(heavy?2:0);
+   const cd=kind==='form'?.8:Math.max([0,1.08,1.72,2.52,3.54,4.7,7][i],kind==='heal'?7.5:trait==='counter'?3.5:0);
+   const jp=(r.jp&&(i===1||i===6))?'<span class="jp" lang="ja">'+esc(r.jp.split('／')[i===1?0:1])+'</span>':'';
+   return (plain?'<div class="skill">':'<button class="skill" data-key="'+keys[i]+'" aria-pressed="false">')+'<kbd class="key">'+keys[i]+'</kbd><i class="icon" style="'+icon(r,i)+'"></i><span><span class="movegrid"><b class="title">'+esc(n)+'</b><span class="kind">'+esc(labels[kind])+(hits>1?'・'+hits+' 段':'')+'</span><span class="stats">'+(i?cost+' MP　'+cd+' 秒':'普通攻擊')+'</span></span>'+jp+'<span class="desc">'+esc(desc)+'</span></span>'+(plain?'</div>':'</button>')
+ }
+ function paint(container,large=false){
+   const showing=cur.vessel&&move===5?forms[(forms.indexOf(cur)+1)%8]:cur;
+   const a=atlas[showing.id],f=move<0||showing!==cur?0:move===0?1:2;
+   const rect=rects[a.sheet][a.row*3+f];
+   const W=container.clientWidth,H=container.clientHeight,scale=Math.min((large?.81:.49)*W/rect[2],(large?.88:.81)*H/rect[3]);
+   const shifted=large&&move>=0&&showing===cur;
+   container.parentElement.classList.toggle('hasmove',shifted);
+   const factor=shifted?Math.min(scale,.64*W/rect[2]):scale;
+   const width=Math.ceil(factor*rect[2]),height=Math.ceil(factor*rect[3]);
+   const isForm=cur.vessel&&move===5,ult=!!a.ult&&move===6;
+   let fx=move<0?'':ult?grid(a.ult,2,a.fxrow,4,a.rows):isForm?equip(showing,3):icon(cur,move);
+   if(move<0&&cur.vessel)fx=equip(cur,3);
+   container.innerHTML='<i class="ghost" style="'+face(showing)+'"></i>'+(fx?'<i class="artfx" style="'+fx+'"></i>':'')+'<i class="pose" role="img" aria-label="'+esc(showing.name+'・'+(move<0?'待機':cur.moves[move][0]))+'" style="width:'+width+'px;height:'+height+'px;'+img(a.sheet,...rect)+'"></i>';
+ }
+ function refresh(){
+   clearInterval(anim);
+   paint($('#picture'));
+   if(lens.open){
+     paint($('#bigArt'),true);
+     $('#lensTitle').textContent=cur.name;
+     $('#lensInfo').innerHTML=move<0?'':skill(move,true);
+     $('#lens .keys').innerHTML=cur.moves.map((m,i)=>'<button data-key="'+keys[i]+'" title="'+esc(m[0])+'" class="'+(move===i?'active':'')+'"><i class="icon" style="'+icon(cur,i)+'"></i>'+keys[i]+'</button>').join('');
+   }
+   if(motion.matches)return;
+   const a=atlas[cur.id],ult=move===6&&a.ult,gear=move===5&&cur.vessel&&sizes['v17-equip'];
+   if(!ult&&!gear)return;
+   let f=0;
+   const change=()=>{
+     if(f>3){clearInterval(anim);if(ult)all('.artfx').forEach(el=>el.style.cssText=grid(a.ult,2,a.fxrow,4,a.rows));return}
+     const frame=gear?equip(forms[(forms.indexOf(cur)+1)%8],f):grid(a.ult,f,a.fxrow,4,a.rows);
+     all('.artfx').forEach(el=>el.style.cssText=frame);
+     f++;
+   };
+   change();anim=setInterval(change,185)
+ }
+ function spotlight(i){
+   move=i;
+   $('#rest').hidden=move<0;
+   $('#status').textContent=i<0?'全身立繪':i===5&&cur.vessel?'C　換裝預覽 · '+forms[(forms.indexOf(cur)+1)%8].short:keys[i]+'　'+cur.moves[i][0];
+   const target=i<0?6:i;
+   $('.preview').href=game+'?v=17.0#roster/'+cur.id+'/'+keys[target];
+   $('.preview').innerHTML='<span aria-hidden="true">▶</span>試招 · '+keys[target]+' ↗';
+   $('.preview').title='遊戲內試用'+cur.moves[target][0];
+   all('#skills .skill').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+   all('.route').forEach((b,k)=>b.classList.toggle('now',k===step));
+   $('#routeText').textContent=step<0?[...cur.combo].map(k=>cur.moves[keys.indexOf(k)][0]).join(' → '):'第 '+(step+1)+' 步　'+cur.moves[i][0]+'　·　'+cur.moves[i][1];
+   refresh()
+ }
+ function stop(){
+   clearTimeout(timer);timer=0;step=-1;
+   if($('#play')){
+     $('#play').setAttribute('aria-pressed','false');$('#play').textContent='示範';
+     all('.route').forEach(b=>b.classList.remove('now'));
+     $('#routeText').textContent=[...cur.combo].map(k=>cur.moves[keys.indexOf(k)][0]).join(' → ')
+   }
+ }
+ function play(){
+   stop();$('#play').setAttribute('aria-pressed','true');$('#play').textContent='停止';
+   function next(){
+     if(++step>=cur.combo.length){stop();spotlight(-1);update(-1);return}
+     spotlight(keys.indexOf(cur.combo[step]));timer=setTimeout(next,motion.matches?2300:1520)
+   }
+   next()
+ }
+ function expand(){
+   if(!lens.open)lens.showModal();
+   refresh();
+ }
+ function update(i){
+   const hash='#'+cur.id+(i<0?'':'/'+keys[i]);
+   if(location.hash!==hash)try{history.replaceState(null,'',hash)}catch{location.hash=hash}
+ }
+ function select(i,enlarge=false){
+   stop();spotlight(i);update(i);
+   if(enlarge&&!lens.open)expand()
+ }
+ function show(){
+   const hash=location.hash.slice(1).split('/');
+   if(hash[0]==='main'&&cur){$('#main').focus();return}
+   const r=lookup(hash[0]==='metal'?'metalknight':String(hash[0]).toLowerCase())||lookup('sinbad');
+   const i=/^[JQERFCV]$/i.test(hash[1]||'')?keys.indexOf(hash[1].toUpperCase()):-1;
+   stop();if(lens.open)lens.close();
+   if(body.classList.contains('open'))toggle(false);
+   cur=r;document.title=cur.name+' · 角色圖鑑｜無下限演武場';
+   document.documentElement.style.setProperty('--accent',r.hue);
+   profile();spotlight(i);mark();reveal();window.scrollTo(0,0)
+ }
+ bySeries.innerHTML+=series.map(n=>'<option>'+esc(n)+'</option>').join('');
+ search.oninput=drawMenu;bySeries.onchange=drawMenu;
+ search.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&results.length)choose(results[0].id,firstHit(results[0],normal(search.value)))};
+ menu.onclick=()=>toggle(!body.classList.contains('open'));
+ $('#close').onclick=$('#shade').onclick=()=>toggle(false);
+ $('#rest').onclick=$('#lensRest').onclick=()=>select(-1);
+ $('#enlarge').onclick=expand;
+ $('#lens .exit').onclick=()=>lens.close();
+ lens.onclose=()=>{if(cur){$('#bigArt').innerHTML='';refresh()}};
+ lens.onclick=e=>{if(e.target===lens)lens.close()};
+ drawer.addEventListener('change',()=>toggle(false));
+ document.addEventListener('click',e=>{
+   const t=e.target.closest('button,a');
+   if(!t)return;
+   if(t.id==='clear'){bySeries.value='';search.value='';drawMenu();search.focus();return}
+   if(t.classList.contains('tile')||t.classList.contains('form')){
+     if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+     e.preventDefault();const [id,k]=t.hash.slice(1).split('/');choose(id,keys.indexOf(k||'?'));return
+   }
+   if(t.dataset.step)cycle(Number(t.dataset.step));
+   if(t.dataset.key)select(keys.indexOf(t.dataset.key),!lens.open&&t.classList.contains('skill')&&(compact.matches||$('#stage').getBoundingClientRect().bottom<160))
+ });
+ document.addEventListener('keydown',e=>{
+   if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing||e.repeat)return;
+   if(e.key==='Escape'&&!lens.open){if(body.classList.contains('open'))toggle(false);else if(document.activeElement===search)search.blur();else select(-1);return}
+   if(e.target.matches('input,select'))return;
+   if(e.key==='/'&&!lens.open){e.preventDefault();if(drawer.matches)toggle(true);search.focus();return}
+   if(body.classList.contains('open'))return;
+   const k=e.key.toUpperCase();
+   if(keys.includes(k)&&k.length===1){e.preventDefault();select(keys.indexOf(k));return}
+   if(!lens.open&&cur.vessel&&/^[1-7]$/.test(k))choose(forms[Number(k)].id);
+   if(!lens.open&&(k==='ARROWLEFT'||k==='ARROWRIGHT')){e.preventDefault();cycle(k==='ARROWLEFT'?-1:1)}
+ });
+ window.addEventListener('hashchange',show);
+ const resize=new ResizeObserver(()=>{if(cur){paint($('#picture'));if(lens.open)paint($('#bigArt'),true)}});
+ resize.observe($('#picture'));resize.observe($('#bigArt'));
+ drawMenu();show();
+})({"list":[{"id":"chrollo","name":"古羅洛·斯里夫","short":"古羅洛","en":"CHROLLO","hue":"#b897ff","size":203,"role":"特質系 • 戰術指揮","style":"盜賊的極意","detail":"團長將偷返嚟嘅能力收埋喺書入面，夾低一頁就可以同時用兩招。","quote":"你見到嗰頁，係我特登揭俾你睇嘅。","combo":"CQRFE","meter":"書頁","passive":"夾好書籤後，下一次 Q 或 R 會追加半傷追擊。","topic":"有向數","moves":[["飛頁掌","用書脊拍近身敵人，儲起一頁。","melee",161,1,"gain"],["密室游魚","放出念魚跟住目標連咬，趁機揭書。","summon",714,4,"gain"],["轉頁移位","如煙消失，閃到對手背後再接 Q。","blink",512,1,"reset"],["人偶印章","預先喺目標腳下蓋印，印記浮現時令佢暈眩。","trap",593,2,"stun"],["太陽之印","打出灼熱日印，用已儲書頁放大威力。","shot",710,2,"spend"],["雙重面孔","短暫防守，夾低書籤兼準備再放 Q。","guard",155,1,"reset"],["成對破壞者","日月兩印喺敵陣相遇，消耗全部書頁引爆連鎖。","storm",860,6,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-chrollo.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"nobunaga","name":"信長·狹間","short":"信長","en":"NOBUNAGA","hue":"#a2ddff","size":211,"role":"強化系 • 近身守勢","style":"四米圓","detail":"信長重情又心急，但守住四米嘅「圓」嗰陣，佢會等你行錯半步。","quote":"行多步試吓，我就喺度等。","combo":"REQJF","meter":"間合","passive":"貼身交鋒時，J 嘅傷害會提升。","topic":"基礎幾何","moves":[["鞘走","近身一閃，喺「圓」內命中最痛。","melee",156,1,"gain"],["一文字","橫掃眼前一列敵人，儲起兩格間合。","melee",224,1,"charge"],["迎風步","急步搶近，挑起對方方便貼身接 J。","dash",350,1,"launch"],["圓・待敵","停步張開「圓」，等對手先出手就反擊。","guard",173,1,"counter"],["燕返雙閃","兩道斬光交錯，用全部間合收招。","melee",195,2,"spend"],["納刀殘心","後跳拉開距離，回身可以再用 Q。","retreat",230,1,"reset"],["流星街・斷浪","迎面踏入敵群，將儲落嘅間合化成一記重擊。","dash",507,1,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-nobunaga.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"feitan","name":"飛丹·博通","short":"飛丹","en":"FEITAN","hue":"#ff6846","size":177,"role":"變化系 • 逆境反擊","style":"不可饒恕之人","detail":"飛丹平時出手極快，一受傷就將痛楚變成愈燒愈熱嘅小太陽。","quote":"仲未夠熱。你再試多次。","combo":"QERFC","meter":"痛楚","passive":"受傷可儲一格痛楚，短時間內連續受擊只計一次。","topic":"百分法（一）","moves":[["暗紅瞬切","近身連切兩下，儲一格痛楚。","melee",148,2,"gain"],["赤星","俯身加速，衝埋去劃出紅色殘光。","dash",381,2,"gain"],["傘影","啪一聲收傘，閃到對手背後令佢暈一暈。","blink",454,1,"stun"],["灼骨","熾熱骷髏喺目標腳下浮現，爆開後繼續灼燒。","trap",583,2,"burn"],["荊棘熱甲","披上灼熱念甲，短暫抵擋傷害。","guard",182,1,"shield"],["熔火還禮","喺身邊震出滾燙火炭，消耗所有痛楚。","nova",294,3,"spend"],["烈日灼燒","小太陽升起，痛楚愈多，掃過身邊嘅熱浪愈強。","nova",846,7,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-feitan.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"machi","name":"瑪芝·柯瑪琪娜","short":"瑪芝","en":"MACHI","hue":"#ff95c7","size":184,"role":"變化系 • 牽制回復","style":"念線縫合","detail":"瑪芝把念變成幼線，捉得住逃走嘅敵人，亦縫得返自己嘅傷口。","quote":"條線一頭喺我手度，另一頭你估吓。","combo":"QERJF","meter":"線","passive":"儲滿五格線再用 F 縫合，會額外回復生命。","topic":"率、比及比例","moves":[["拂絲","指尖掃出兩道幼線，收集一格線。","melee",193,2,"gain"],["穿針引線","射出帶線飛針，命中就留低兩格線。","shot",635,1,"charge"],["收結","突然扯緊繩結，將遠處敵人拉近。","beam",505,1,"pull"],["雙環羅網","預先布網，敵人踏入時被纏住兼暈眩。","trap",490,2,"stun"],["念線縫合","用念線修補傷口，五格線時治療更多。","heal",132,1,"none"],["回捲線軸","向後退，回捲絲線準備再用 Q。","retreat",283,1,"reset"],["千結織牢","用所有念線編成收緊嘅絲牢，從四方夾擊。","storm",737,6,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-machi.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"hisoka","name":"希索加","short":"希索加","en":"HISOKA","hue":"#ff69b3","size":214,"role":"變化系 • 彈性追擊","style":"伸縮自在的愛","detail":"希索加用又黏又有彈性嘅念操控距離，愈係想避開佢，愈易中計。","quote":"揀張牌吖。放心，張張都有驚喜。","combo":"QJJER","meter":"張力","passive":"用 Q 拉近對手後，短時間內 J 會追加一張飛牌。","topic":"率、比及比例","moves":[["紅心飛牌","彈出一張牌儲張力，Q 命中後即刻追打。","shot",558,1,"gain"],["伸縮自在的愛","將黏膠扯返身邊，拉近敵人再出 J。","beam",636,1,"pull"],["橡膠彈步","借回彈力反向退開，拉開下一輪起手距離。","retreat",324,1,"charge"],["花式洗牌","喺對手頭頂散牌，將儲起嘅張力一次放晒。","storm",641,5,"spend"],["輕薄的假象","假身如薄布飄起，自己閃到敵後留下印記。","blink",462,1,"mark"],["黏網反彈","展開彈網等敵人出手，擋中即反擊。","guard",234,1,"counter"],["魔術終幕","撲克同粉紅黏膠一齊炸開，張力愈高傷害愈大。","nova",554,8,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-hisoka.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"phinks","name":"范克思·馬格加布","short":"范克思","en":"PHINKS","hue":"#65efa1","size":213,"role":"強化系 • 儲力破陣","style":"迴天","detail":"范克思性急，一到要揮拳嗰刻偏偏忍得住，轉多一圈就重多一分。","quote":"等我數到五。嗱，走仲嚟得切。","combo":"CJEQF","meter":"轉數","passive":"C 額外多儲一轉，五轉時用 F 會擊暈敵人。","topic":"角和平行線（一）","moves":[["旋臂拳","揮臂打出一記貼身拳，儲一轉。","melee",154,1,"gain"],["金拳衝","用拳勢帶動全身衝前，撞散敵人並多儲一轉。","dash",386,1,"gain"],["龍捲上勾","由下而上捲起勁風，將對手送上半空。","melee",179,2,"launch"],["橫掃千軍","原地大迴旋，扯埋附近敵人一次過打。","nova",242,2,"pull"],["迴天・碎岩","一次用盡轉數震碎岩層，五轉可將敵人擊暈。","melee",207,1,"spend"],["迴天・捲風","轉臂捲起翠綠旋風，搶先儲起轉數。","nova",218,1,"charge"],["迴天・破天","踏前一拳轟出金色龍捲，消耗所有轉數。","dash",469,1,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-phinks.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"shalnark","name":"沙勒古","short":"沙勒古","en":"SHALNARK","hue":"#9ae844","size":194,"role":"操作系 • 遙控連段","style":"攜帶他人的命運","detail":"沙勒古笑住撳幾個掣，就可以由遙控敵人轉到自動操作自己。","quote":"啱啱個掣撳錯咗。咦，效果仲好。","combo":"QERJF","meter":"訊號","passive":"開啟 V 自動操作後，短時間內出手加快。","topic":"二元一次方程","moves":[["像素指令","彈出數碼光點，補一格訊號。","shot",488,1,"gain"],["黑色語音","飛出蝙蝠天線，標記對方等下一輪集中攻擊。","shot",743,1,"mark"],["同步脈衝","沿直線送出三重電波，命中補兩格訊號。","beam",625,3,"charge"],["強制停機","喺對手腳下接上操控線，延遲發作令佢暈眩。","trap",558,1,"stun"],["過載回路","用盡訊號，喺敵群引發多段電流。","storm",696,5,"spend"],["快速重撥","亮起電話螢幕短暫守住，立即可再用 Q。","guard",137,1,"reset"],["自動操作","用所有訊號啟動高速模式，爆發金色電光再追擊。","dash",514,8,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-shalnark.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"franklin","name":"富蘭克林·博爾多","short":"富蘭克林","en":"FRANKLIN","hue":"#c58bff","size":238,"role":"放出系 • 遠程壓制","style":"十指放出","detail":"富蘭克林沉得住氣，企穩先由指尖連續放出念彈，隊友就有位行。","quote":"你哋過先，等我睇住條路。","combo":"CEJQF","meter":"念壓","passive":"企定連射時，J 嘅傷害會提升。","topic":"率、比及比例","moves":[["雙星念彈","兩粒念彈直飛出去，企定先放更有力。","shot",781,2,"gain"],["指尖連珠","向前連放五道金光，冚住成條直路。","beam",917,5,"gain"],["散華","紫色念彈向外散開，喺目標附近連中三次。","storm",592,3,"charge"],["反衝壁","用念壓震開近身包圍，令對手浮空。","nova",248,2,"launch"],["墜星陣","消耗念壓，令琥珀色流星喺目標上空墜落。","storm",818,5,"spend"],["沉肩蓄念","短暫擋住攻擊，趁機回復 MP。","guard",133,1,"mp"],["雙手機關槍","十指齊放，將全部念壓化為十段紫色彈雨。","storm",985,10,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-franklin.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"shizuku","name":"智津久·紫","short":"智津久","en":"SHIZUKU","hue":"#62baff","size":181,"role":"具現化系 • 清場回氣","style":"凸眼魚","detail":"智津久成日唔記得啲嘢，偏偏記得凸眼魚吐得返最後吸入嗰件物件。","quote":"我頭先吸咗咩？吐返出嚟咪知囉。","combo":"QECJR","meter":"碎屑","passive":"每次擊倒敵人，凸眼魚都會額外補回 MP。","topic":"求積法（一）","moves":[["凸眼魚擺尾","掄起吸塵機近身橫掃，執多一格碎屑。","melee",201,1,"gain"],["咬合","伸出大嘴撞向前方，撞中可以短暫暈敵。","melee",256,2,"stun"],["清場吸塵","吸走地面砂石，碎石擦過附近敵人兼儲兩格碎屑。","nova",328,3,"charge"],["原物奉還","將最後一團砂石吐出去，用晒碎屑提升傷害。","shot",739,1,"spend"],["塵霧脫身","借藍煙掩護向後退，短暫減輕傷害。","retreat",314,1,"shield"],["收工大掃除","開動吸塵機守住一陣，順便補返 MP。","guard",141,1,"mp"],["凸眼魚・大漩渦","將所有碎屑捲入暴風，喺目標位置連續衝撞。","storm",707,6,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-shizuku.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"pakunoda","name":"柏露達","short":"柏露達","en":"PAKUNODA","hue":"#ffaf8d","size":198,"role":"特質系 • 記憶追查","style":"讀取記憶","detail":"柏露達一掂到對手就睇得見記憶，最珍惜嘅片段永遠留俾同伴。","quote":"你唔記得都好，總有人會幫你記住。","combo":"JEQRQ","meter":"記憶","passive":"命中帶有印記嘅目標時，Q 嘅冷卻時間會縮短。","topic":"數據的組織和表達（一）","moves":[["指紋讀取","近身一觸，喺敵人身上留低印記。","melee",147,1,"mark"],["記憶映帶","放出一段金色菲林，命中儲一格記憶。","beam",695,2,"gain"],["追問","睇穿目標去向，留低印記方便再用 Q 追擊。","storm",572,1,"mark"],["記憶彈","用已讀取嘅記憶凝成金色光彈，直飛向對手。","shot",804,1,"spend"],["舊照回聲","相片碎片稍後喺指定位置浮現，儲起兩格記憶。","trap",592,3,"charge"],["遺忘","震碎身邊嘅記憶碎片，令敵人暫時呆住。","nova",273,1,"stun"],["最後的留言","耗盡記憶，六道思念化成羽光連續衝擊敵陣。","storm",875,6,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-pakunoda.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"bonolenov","name":"波里夫·恩東戈","short":"波里夫","en":"BONOLENOV","hue":"#ffc453","size":207,"role":"具現化系 • 節拍連擊","style":"戰鬥演武曲","detail":"波里夫用全身奏出部族嘅戰歌，每轉一個動作就多一拍。","quote":"聽住，下一拍你會聽見個天跌落嚟。","combo":"JQERC","meter":"節拍","passive":"交替用唔同按鍵命中，會多儲一拍。","topic":"基礎代數（一）","moves":[["踏拍","貼身踏出一記音浪，儲一拍。","melee",179,1,"gain"],["旋舞步","帶住繃帶旋轉衝前，沿途搶多一拍。","dash",392,2,"gain"],["序曲","戴上戰舞羽冠，搶先出手再接下一拍。","melee",224,2,"haste"],["雷鼓","身邊響起鼓聲，震起附近嘅對手。","nova",315,2,"launch"],["變奏假面","兩張面具交替出現，自己就閃到敵人背後。","blink",442,2,"charge"],["迴旋樂章","消耗所有節拍，將樂聲捲成一股金色龍捲。","storm",588,4,"spend"],["戰鬥演武曲・木星","以所有節拍奏出巨型木星，直墜敵陣。","storm",820,2,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-bonolenov.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"uvogin","name":"尚方","short":"尚方","en":"UVOGIN","hue":"#ff8852","size":239,"role":"強化系 • 貼身重擊","style":"超破壞拳","detail":"尚方一聽到挑戰就興奮，最鍾意企喺敵群中間硬碰硬。","quote":"喂，企遠啲，我都唔知個坑會有幾大！","combo":"QJREC","meter":"鬥志","passive":"J 近身命中後，短時間內承受嘅傷害會降低。","topic":"求積法（一）","moves":[["碎石重拳","貼身轟出一拳，打中就儲起鬥志兼減傷。","melee",168,1,"gain"],["開路撞","拖住赤紅衝擊波闖入敵陣，儲一格鬥志。","dash",356,1,"gain"],["掀地","就地爆出岩塊，連人帶石一齊拋上半空。","nova",263,1,"launch"],["震耳咆哮","放聲怒吼，震暈包圍自己嘅對手。","nova",302,1,"stun"],["鋼軀","全身纏住厚厚嘅念，擋住一輪攻擊再減傷。","guard",155,1,"shield"],["震地踏","踏出一圈裂痕，命中多儲兩格鬥志。","nova",244,2,"charge"],["超破壞拳","將所有鬥志壓入拳頭，近身一擊打出巨坑。","melee",256,1,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-uvogin.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"kortopi","name":"高托比","short":"高托比","en":"KORTOPI","hue":"#68eee7","size":170,"role":"具現化系 • 複製設局","style":"神的左手，惡魔的右手","detail":"高托比唔多出聲，左手摸過嘅物件，眨吓眼右手已經多咗件一模一樣嘅。","quote":"你數漏咗一棟樓。","combo":"EQRFJ","meter":"複本","passive":"用 R 放低吊燈之後，會再跌下一盞半傷複本。","topic":"全等及相似","moves":[["圖則飛散","將飛散嘅圖則送向前方，儲一件複本。","shot",479,1,"gain"],["雙生石像","兩座複製石像輪流墜下，命中儲兩件複本。","trap",622,2,"charge"],["神的左手","伸手記低物件嘅氣息，留低印記提高後續傷害。","melee",178,1,"mark"],["惡魔的右手","喺敵陣放出水晶吊燈，第二盞會跟住落。","trap",713,1,"gain"],["複製磚牆","將牆身複製一層，短暫防守並減傷。","guard",160,1,"shield"],["鏡像對印","消耗所有複本，將成排掌印從鏡中送出。","beam",598,3,"spend"],["倒懸拍賣城","倒轉成片複製樓群壓向地面，複本愈多威力愈大。","storm",827,5,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-phantomtroupe-kortopi.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"kalluto","name":"柯特","short":"柯特","en":"KALLUTO","hue":"#ffc3ef","size":172,"role":"操作系 • 紙片游擊","style":"蛇咬之舞","detail":"柯特靜靜咁打開紙扇，靠一小片紙搵到目標，再將千百片紙聚埋一齊。","quote":"聽見紙聲嗰陣，我已經走遠咗。","combo":"QEQRF","meter":"紙片","passive":"用 E 後撤會重置 Q，可以即刻再飛出紙片。","topic":"角和平行線（二）","moves":[["扇風","展扇掃過近身對手，留起一格紙片。","melee",187,1,"gain"],["千羽散","放出三段紙箭，命中就儲一格紙片。","shot",706,3,"gain"],["紙鶴迴身","乘紙鶴退後，趁距離啱啱好再用 Q。","retreat",321,1,"charge"],["紙吹雪","喺指定位置捲起紙旋風，將敵人捲上半空。","storm",680,4,"launch"],["紙人追蹤","放低紙人等對手行近，印記令之後嘅攻擊更痛。","trap",623,1,"mark"],["朱扇返","合埋朱扇擋住攻擊，捉啱時間就可以反擊。","guard",155,1,"counter"],["蛇咬之舞","用盡紙片組成巨蛇，向前連咬七次。","beam",910,7,"spend"]],"sources":["https://xyz.stars.ne.jp/hunterguide/character-zoldyckfamily-kalluto.html","https://www.animatetimes.com/news/details.php?id=1778743919"],"series":"全職獵人"},{"id":"meruem","name":"蟻王梅路艾姆","short":"蟻王","en":"MERUEM","hue":"#9bed6c","size":213,"role":"蟻王 • 集中追擊","style":"軍儀讀局","detail":"同小麥對弈之後，蟻王開始留意每個對手獨有嘅習慣，下一步愈睇愈清。","quote":"如果呢一步我退開，你會點行？","combo":"RQJEJ","meter":"棋勢","passive":"連續命中同一個對手，傷害逐步提升，最多三層。","topic":"直角坐標系（一）","moves":[["王尾橫掃","用甲尾掃過眼前，持續集中同一個目標。","melee",213,1,"gain"],["瞬地","以極速逼近對手，接返近身尾擊。","dash",510,1,"gain"],["王翼折返","展翅閃到敵後，多儲兩格棋勢。","blink",489,2,"charge"],["光子圓","散出光子感知附近對手，標記後集中攻擊。","nova",508,1,"mark"],["王之閃光","以所有棋勢放出一道紫色光束，貫穿敵陣。","beam",912,3,"spend"],["軍儀・讀手","靜候對手落子，防守成功就反擊。","guard",191,1,"counter"],["軍儀・終局","將累積嘅棋勢化為最後一手，震碎目標腳下嘅棋盤。","storm",743,3,"spend"]],"sources":["https://www.ntv.co.jp/hunterhunter/story/103.html","https://www.ntv.co.jp/hunterhunter/story/130.html","https://www.ntv.co.jp/hunterhunter/story/134.html"],"series":"全職獵人"},{"id":"hashirama","name":"千手柱間","short":"柱間","en":"HASHIRAMA","hue":"#74e68d","size":222,"role":"初代火影","style":"木遁圍城","detail":"柱間最想留低一片安全嘅森林，木龍可以將追兵拖返入花界。","quote":"人哋放學有波踢，我哋就由種棵遮蔭樹開始啦。","combo":"QRJF","meter":"樹脈","passive":"消耗樹脈時，每層回復 1% 生命。","topic":"百分法（一）","moves":[["木遁・萌枝","從袖口伸出樹枝刺兩下，命中積一層樹脈。","melee",198,2,"gain"],["樹界降誕","在對手腳下埋根，稍後冒出樹叢。命中積兩層樹脈。","trap",620,3,"charge"],["木錠壁","彎木合攏，短暫擋下攻擊，再以樹樁反擊。","guard",170,1,"counter"],["木龍之術","讓木龍纏住遠處的敵人，拉到身前接普攻。","beam",710,2,"pull"],["花樹界降臨","花粉在身邊擴散。消耗全部樹脈提高傷害，同時回血。","nova",322,5,"spend"],["仙法・新芽","以嫩芽回復生命並暫時減傷。血量不足時先拉開距離。","heal",150,1,"shield"],["仙法・真數千手","木掌在目標周圍連落十二擊，令敵人暈眩。","storm",740,12,"stun"]],"sources":["https://naruto-official.com/en/anime/naruto2/list/01_795","https://naruto.fanq.me/character/hashirama-senju","https://naruto-official.com/en/news/01_1663"],"series":"火影忍者"},{"id":"tobirama","name":"千手扉間","short":"扉間","en":"TOBIRAMA","hue":"#5bdcff","size":217,"role":"二代火影","style":"飛雷神換位","detail":"扉間出手前會先計好退路，一束水斷波打完，換位即刻可以再打一次。","quote":"唔使同佢鬥快。計吓佢下一步落喺邊。","combo":"QEQF","meter":"水印","passive":"使出 E 飛雷神斬後，Q 即時冷卻完畢。","topic":"直角坐標系（一）","moves":[["水刃切","斜切水弧，近距離命中積一層水印。","melee",175,1,"gain"],["水遁・水斷波","向前射出一線急流，命中積兩層水印。","beam",760,2,"charge"],["飛雷神斬","閃到目標背後突襲，留下標記，再按 Q 夾擊。","blink",540,1,"mark"],["水遁・水龍彈","水龍衝過戰線，把前方敵人捲到半空。","shot",610,3,"launch"],["互乘起爆符","在目標處延時連爆。先用雙水斷波積印，消耗水印加強連爆。","trap",660,6,"spend"],["水遁・水陣壁","水幕升起擋招，回復魔力，準備下一輪換位。","guard",140,1,"mp"],["水遁・水龍咬爆","在敵群中掀起雙股水柱，連續衝擊，最後震暈目標。","storm",760,8,"stun"]],"sources":["https://naruto-official.com/en/news/01_1536","https://naruto.fandom.com/wiki/Water_Release%3A_Water_Severing_Wave"],"series":"火影忍者"},{"id":"itachi","name":"內輪鼬太知","short":"鼬太知","en":"ITACHI","hue":"#ff627b","size":210,"role":"守密的兄長","style":"鴉影幻術","detail":"鼬太知情願自己背住秘密，交手時就用烏鴉引開視線，再由黑炎封路。","quote":"同一隻烏鴉飛過兩次，你肯定而家仲醒住？","combo":"QJRF","meter":"幻術","passive":"幻術達 3 層時，R 天照亦會令目標暈眩。","topic":"全等及相似","moves":[["鴉羽","放出一隻烏鴉試探中距離，命中積一層幻術。","shot",368,1,"gain"],["火遁・豪火球","送出大火球，命中積兩層幻術。再接鴉羽便能強化天照。","shot",690,2,"charge"],["烏分身之術","散作鴉羽後退，拉開距離並加快下輪攻擊。","retreat",185,2,"haste"],["天照","黑炎在目標位置燃起，留下灼燒。幻術達三層可截停對手。","storm",715,3,"burn"],["月讀","把對手困在血月下，消耗全部幻術強化連續傷害。","trap",570,5,"spend"],["須佐能乎・八咫鏡","赤紅骨架展開擋招，守勢過後仍可短暫減傷。","guard",160,1,"shield"],["須佐能乎・十拳劍","赤焰巨臂橫掃前方，最後一擊令對手暈眩。","beam",740,5,"stun"]],"sources":["https://naruto-official.com/en/news/01_1814","https://naruto.fandom.com/wiki/Crow_Clone_Technique"],"series":"火影忍者"},{"id":"obito","name":"內輪帶人（面具人）","short":"面具人","en":"OBITO","hue":"#ffa253","size":214,"role":"時空潛行者","style":"神威虛實","detail":"面具人連真名都收埋，等你以為捉到佢，佢已經穿過咗你身後。","quote":"你衝得咁急，知唔知出口喺邊？","combo":"QJER","meter":"相位","passive":"相位達 3 層時，出招後短暫無敵。","topic":"有向數","moves":[["鎖鏈回掃","用鎖鏈掠過前方兩次，命中積一層相位。","melee",211,2,"gain"],["神威・渦眼","在敵人身邊打開扭曲漩渦，命中積兩層相位。","storm",520,2,"charge"],["神威・穿身","化作虛影穿到敵後，加快追擊速度。","blink",480,1,"haste"],["木遁・插枝之術","黑木刺稍後從腳下竄起，把敵人挑起。","trap",610,3,"launch"],["火遁・爆風亂舞","火焰沿螺旋向前捲出，消耗相位換取更高傷害。","beam",705,5,"spend"],["神威・連鎖","飛鏈穿過扭曲的空間，把逃走的對手拉回來。","shot",655,2,"pull"],["神威・異空間","讓目標周圍的空間向內崩塌，連擊後暈眩。","storm",735,7,"stun"]],"sources":["https://naruto-official.com/news/01_1706","https://naruto-official.com/en/news/01_1355","https://naruto-wiki.com/wiki/wood-release-cutting-technique/"],"series":"火影忍者"},{"id":"genos","name":"積羅斯（魔鬼生化人）","short":"積羅斯","en":"GENOS","hue":"#ffbf39","size":209,"role":"全力求勝的改造人","style":"熱核超載","detail":"積羅斯成日追問師父點先可以再強啲，今次要學識幾時儲熱、幾時散熱。","quote":"師父話唔好浪費電。我會喺一次充電之內完成！","combo":"QEJF","meter":"熱量","passive":"熱量滿格時，F 螺旋焚燒炮追加灼燒。","topic":"基礎代數（二）","moves":[["驅動拳","機械臂左右連打，命中積一層熱量。","melee",154,2,"gain"],["焚燒炮","掌心放出長距離熱流，命中積兩層熱量。","beam",806,3,"charge"],["噴射飛踢","噴射加速衝到敵前，命中積兩層熱量。","dash",457,1,"charge"],["機關槍拳","在近身一口氣打出八拳，打斷對手動作並暈眩。","melee",186,8,"stun"],["螺旋焚燒炮","耗盡熱量打出螺旋電漿，五層時留下灼燒。","beam",775,5,"spend"],["冷卻排氣","退後並排走蒸氣，回復魔力，為下一次衝刺做準備。","retreat",176,1,"mp"],["雷光核・真螺旋焚燒炮","金色雷龍貫穿前方戰線，把沿途敵人打上半空。","beam",970,9,"launch"]],"sources":["https://onepunchman-anime.net/character/","https://onepunchman.fandom.com/wiki/Genos"],"series":"一拳超人"},{"id":"bang","name":"銀色獠牙（班古）","short":"班古","en":"SILVER FANG","hue":"#65c8ff","size":183,"role":"流水岩碎拳宗師","style":"借力反打","detail":"班古教徒弟先睇清楚來勢，水流一轉，對方用幾大力都可以借嚟反擊。","quote":"企穩先。你對腳仲忙過你對手呀。","combo":"ERJF","meter":"流水","passive":"E 流水陣成功反擊時，流水即時滿格。","topic":"角和平行線（一）","moves":[["流水掌","兩掌連環卸力，近身命中積一層流水。","melee",142,2,"gain"],["岩碎拳","瀑布般的重拳直落，命中積兩層流水。","melee",172,1,"charge"],["流水陣","等敵人起手才按。反擊成功即儲滿流水，接 F 回敬。","guard",184,1,"counter"],["流水步","貼地滑到對手身邊並加快出手，適合追擊退後的敵人。","dash",363,2,"haste"],["雙牙・逆流","前後雙掌對撞，消耗流水讓近身爆發更強。","nova",198,2,"spend"],["呼吸法","調勻呼吸回復生命，短時間內減輕傷害。","heal",135,1,"shield"],["流水岩碎拳・斷岳","由下而上打出層層巨浪，震裂腳下岩石，擊飛身邊敵人。","nova",292,7,"launch"]],"sources":["https://onepunchman-anime.net/character/","https://onepunchman.fandom.com/wiki/Water_Stream_Rock_Smashing_Fist"],"series":"一拳超人"},{"id":"atomic","name":"原子武士","short":"原子武士","en":"ATOMIC SAMURAI","hue":"#ff5368","size":214,"role":"劍道宗師","style":"藏氣拔刀","detail":"原子武士睇重每一刀嘅分寸，留住劍氣可以愈斬愈重，想收招先一口氣放晒。","quote":"一刀就夠。頭先嗰十刀？嗰啲係熱身。","combo":"EQJF","meter":"劍氣","passive":"每層劍氣令普攻傷害增加 5%。","topic":"百分法（一）","moves":[["疾刃一文字","快拔橫斬，命中積一層劍氣。儲滿後可繼續普攻。","melee",192,1,"gain"],["十字斬","兩刀交錯，命中積兩層劍氣。","melee",213,2,"charge"],["居合・掠影","向前疾掠，在目標身上留下標記，方便追斬。","dash",427,1,"mark"],["集中原子斬","銀線匯聚在前方一點，連斬十次並震暈目標。","melee",228,10,"stun"],["拔刀・裂地","劍風從腳下分開，消耗劍氣重創周圍敵人。","nova",246,2,"spend"],["日輪覺醒","日光聚於刀上，短暫擋招並加快出手。","guard",125,1,"haste"],["原子斬","紅色刀光席捲前方，斬出十六段，最後把敵人擊飛。","melee",330,16,"launch"]],"sources":["https://onepunchman-anime.net/character/","https://onepunchman.fingerfun.com/t3/257/5384/1500008408.html"],"series":"一拳超人"},{"id":"metalknight","name":"金屬騎士","short":"金屬騎士","en":"METAL KNIGHT","hue":"#60e0ec","size":233,"role":"遠端機甲指揮官","style":"機群協同","detail":"博士最鍾意遠距離試新設計，派偵察機纏住對手，自己可以慢慢揀落點。","quote":"試驗場地點解會係籃球場？等我更新張地圖先。","combo":"EQRF","meter":"機組","passive":"E 偵察機在場時，Q 傷害增加 30%。","topic":"數據的組織和表達（一）","moves":[["脈衝光彈","放出青色光球，保持距離命中可積一層機組。","shot",488,1,"gain"],["彗星投射","銀色彗星延時落下，命中積兩層機組。有偵察機時威力更高。","trap",790,1,"charge"],["偵察機","派小型機飛到對手附近反覆追擊，在場期間強化彗星投射。","summon",615,3,"none"],["合金捕爪","伸出機械爪把對手拉回，阻止對手逃離機群。","shot",574,1,"pull"],["機群・流星雨","消耗機組數量，令藍色流星雨在目標附近密集落下。","storm",800,7,"spend"],["自動維修","啟動齒輪維修機體，回復生命和魔力。","heal",145,1,"mp"],["軌道風暴","展開高空衛星，大片電弧連續落下，令目標暈眩。","storm",960,8,"stun"]],"sources":["https://onepunchman-anime.net/character/","https://onepunchman.fandom.com/wiki/Metal_Knight_Unit"],"series":"一拳超人"},{"id":"flash","name":"閃光的弗萊休","short":"弗萊休","en":"FLASHY FLASH","hue":"#ffe699","size":210,"role":"忍者村的高速英雄","style":"積速穿梭","detail":"弗萊休討厭等人，愈打愈快，連迴避都可以變成下一輪追擊嘅起點。","quote":"鐘聲未響完，我已經跑完第二圈。","combo":"QEJR","meter":"殘光","passive":"每層殘光令移速增加 5%。","topic":"基礎代數（二）","moves":[["瞬擊","踏前突刺一下，命中積一層殘光。","dash",149,1,"gain"],["閃光斬","一線白金刀光穿至敵後，命中積兩層殘光。","blink",531,1,"charge"],["留影","留低披風殘影並後撤，立即重置 Q 再次穿身。","retreat",150,1,"reset"],["閃光腳","連環迴旋踢，貼近對手，以尾踢把人挑起。","dash",356,4,"launch"],["三點星芒","瞬間繞到背後連閃三次，耗盡殘光換取傷害。","blink",495,3,"spend"],["風走","旋風托起銀羽，短暫避開攻擊並加快下輪出招。","guard",129,1,"haste"],["絕技・閃光十字斬","化成白金閃電衝前交錯追斬，令敵人暈眩。","dash",755,6,"stun"]],"sources":["https://onepunchman-anime.net/character/","https://onepunchman.fandom.com/wiki/Flashy_Flash"],"series":"一拳超人"},{"id":"reze","name":"蕾潔","short":"蕾潔","en":"REZE","hue":"#ff568e","size":187,"role":"咖啡店的神秘少女","style":"爆風進退","detail":"蕾潔笑住請人飲咖啡，退後嗰步卻會留低火花，追得愈急愈容易中招。","quote":"如果今日唔使追嚟追去，你會唔會請我飲杯嘢？","combo":"RQEF","meter":"火花","passive":"使出 E 後撤時，額外積一層火花。","topic":"有向數","moves":[["跳火踢","短距離爆發的兩腳，踢中積一層火花。","melee",156,2,"gain"],["指尖花火","彈出一點火星，在遠處綻開，命中積兩層火花。","shot",625,1,"charge"],["逆噴步","借爆風退後，把近身敵人灼傷，額外儲一層火花。","retreat",197,2,"burn"],["紫陽花","向前躍入敵群，紫色花火綻開，把身前目標擊飛。","dash",433,3,"launch"],["煙幕・花蕾","在目標處埋下一枚花蕾，稍後消耗全部火花加強爆發。","trap",586,4,"spend"],["煙中換影","火煙掩護下閃到目標背後，重置指尖花火。","blink",385,1,"reset"],["盛夏・焰火祭","身邊爆開大片緋紅雲團，連續震盪並留下灼燒。","nova",362,7,"burn"]],"sources":["https://chainsawman.dog/movie_reze/character/","https://chainsaw-man.fandom.com/wiki/Reze"],"series":"鏈鋸人"},{"id":"makima","name":"真紀真","short":"真紀真","en":"MAKIMA","hue":"#ec704a","size":201,"role":"公安對魔特異四課指揮","style":"標記支配","detail":"真紀真講嘢愈細聲，對手就愈唔敢郁。先用凝視記低目標，再落指令。","quote":"唔使急住答我。你嘅腳步已經話咗畀我知。","combo":"REQF","meter":"服從","passive":"對已標記的目標施技回復 5 MP。","topic":"基礎計算","moves":[["無聲指令","讓無形風壓帶著紅葉向前，命中積一層服從。","shot",417,1,"gain"],["砰","指尖放出一道壓力波，命中積兩層服從。","beam",793,1,"charge"],["群鴉耳目","派出鴉群在目標附近反覆追擊，迫使對手分心。","summon",660,3,"none"],["支配凝視","金色眼眸在對方上方睜開，標記敵人，趁機追擊回魔。","storm",710,1,"mark"],["支配之鏈","鎖鏈在敵人四周收緊，消耗全部服從提高傷害。","trap",695,4,"spend"],["契約代償","紅盾接住來襲一擊，之後短暫減傷。","guard",148,1,"shield"],["敕令・伏下","金色重壓在目標上空直落，震碎地面並使目標暈眩。","storm",896,3,"stun"]],"sources":["https://chainsawman.dog/movie_reze/character/","https://chainsaw-man.fandom.com/wiki/Makima"],"series":"鏈鋸人"},{"id":"kirito","name":"桐谷和人","short":"桐人","en":"KIRITO","hue":"#47c1ff","size":197,"role":"黑衣劍士","style":"二刀流交替","detail":"桐人習慣一個人探路，左右劍切換得好，一個人都打得出拍檔連攜。","quote":"今次唔搶最後一擊，我幫你打個空位出嚟。","combo":"QJRF","meter":"連攜","passive":"交替使用不同招式命中，額外積一層連攜。","topic":"基礎代數（一）","moves":[["垂直斬","單劍由上劈落，命中積一層連攜，適合插在兩招之間。","melee",181,1,"gain"],["音速衝擊","青色劍光斜衝埋身，命中積兩層連攜。","dash",393,1,"charge"],["黑衣殘像","急退留下殘影，重置 Q，誘使敵人追上再回身。","retreat",154,1,"reset"],["雙重扇形斬","兩劍劃出交叉弧光，連續四擊並標記目標。","melee",218,4,"mark"],["流星墜","快速衝向對手打出下墜一擊，消耗連攜增加威力。","dash",527,1,"spend"],["二刀流・雙翼","兩道劍光護住身邊，短暫擋招並提高攻速。","guard",137,1,"haste"],["星爆氣流斬","交替揮出十六道藍色劍光，近距離連擊並震暈對手。","melee",286,16,"stun"]],"sources":["https://www.swordart-onlineusa.com/sao1/story/index10.html","https://swordartonline.fandom.com/wiki/Dual_Blades"],"series":"刀劍神域"},{"id":"asuna","name":"亞絲娜","short":"亞絲娜","en":"ASUNA","hue":"#ff98bd","size":193,"role":"血盟騎士團副團長","style":"細劍花步","detail":"亞絲娜會睇住成隊人嘅步伐，儲滿花瓣後，可以決定要繼續進攻定先回復。","quote":"約好咗一齊返去，你可唔准喺呢度停低。","combo":"QERC","meter":"花瓣","passive":"每層花瓣令 C 的回復量增加 10%。","topic":"百分法（一）","moves":[["花尖刺","細劍向前點刺，命中積一層花瓣。","melee",191,1,"gain"],["直線攻擊","銀光沿直線突進，命中積兩層花瓣。","dash",432,1,"charge"],["閃光花步","帶著櫻花穿到對手背後，加快下一輪連刺。","blink",347,1,"haste"],["四倍痛擊","四點劍芒依次綻開，連刺命中後震暈敵人。","melee",216,4,"stun"],["玫瑰迴旋","花瓣向外旋開，消耗全部花瓣提高身邊的範圍傷害。","nova",218,3,"spend"],["水精靈・百合之露","以水滴和百合回復生命與魔力，先儲滿花瓣可多回復生命。","heal",143,1,"mp"],["聖母聖詠","先刺出交叉的兩列花痕，第十一擊落在交點，將目標擊飛。","melee",272,11,"launch"]],"sources":["https://swordartonline.fandom.com/wiki/Yuuki_Asuna","https://www.swordart-onlineusa.com/sao1/story/index10.html"],"series":"刀劍神域"},{"id":"sinbad","name":"七海霸王仙巴","short":"仙巴","en":"SINBAD","hue":"#ffce65","size":204,"role":"七海聯盟的國王","style":"七迷宮航路","detail":"仙巴用七件金屬器調度七位神魔，按 C 輪換或用 1 至 7 直選魔裝。","quote":"海圖畫到呢度就停？咁就由我哋畫埋落去！","combo":"RQEF","meter":"魯夫","passive":"普攻命中會回復少量 MP。","topic":"直角坐標系","vessel":"七件金屬器","moves":[["新月舷斬","以月牙劍光掃過身前，命中儲起一層魯夫。","melee",192,2,"gain"],["金帆破浪","放出一道金色浪刃，命中儲兩層魯夫。","shot",690,1,"charge"],["順流登船","借勢向前衝刺，把敵人挑離地面。","dash",440,2,"launch"],["王之羅盤","羅盤在敵陣展開，標記敵人方便追擊。","storm",640,2,"mark"],["白鳥護航","召來白鳥群輪流俯衝，消耗魯夫增加威力。","summon",670,5,"spend"],["全身魔裝","裝上佩劍中嘅巴力。再按 C 輪換，或按 1 至 7 直選。","form",100,1,"none"],["七海朝陽","把魯夫化成七重金浪，席捲身邊敵人。","nova",620,7,"spend"]],"sources":["https://www.project-magi.com/news/news_detail.html?id=15650","https://honcierge.jp/articles/shelf_story/4163","https://zh.wikipedia.org/wiki/魔奇少年角色列表"],"series":"魔奇少年"},{"id":"baal","name":"仙巴・巴力峇爾","short":"巴力","en":"BAAL","hue":"#51d9ff","size":217,"role":"憤怒與英傑的神魔","style":"雷龍連擊","detail":"用雷光劍開路，等雷龍纏住對手再放極大魔法。","quote":"聽到雷聲先閃，就太遲喇！","combo":"QRFE","meter":"魯夫","passive":"每滿五連擊，追加雷擊傷害。","topic":"倍數與因數","vessel":"佩劍","moves":[["雷鱗爪","以兩記電爪儲一層魯夫，貼身續連擊。","melee",170,2,"gain"],["雷光劍","蓄雷入劍，一道藍白電光貫穿前方並儲兩層魯夫。","beam",770,3,"charge"],["驚雷掠影","化作電光繞至敵後，提升攻速。","blink",485,2,"haste"],["蒼龍鎖","雷龍撞向目標，令對方短暫暈眩。","shot",705,2,"stun"],["天怒落雷","在敵人頭上引落五重雷擊，消耗魯夫增傷。","storm",800,5,"spend"],["金鈴換裝","轉用華利弗，靠停滯魔法封住敵人。","form",100,1,"none"],["極大魔法・雷光滅劍","釋放全部魯夫，雷光洪流沿直線連續轟擊。","beam",1170,10,"spend"]],"sources":["https://www.project-magi.com/news/news_detail.html?id=15650","https://honcierge.jp/articles/shelf_story/4163","https://zh.wikipedia.org/wiki/魔奇少年角色列表"],"jp":"雷光剣（バララークサイカ）／雷光滅剣（バララーク・インケラードサイカ）","series":"魔奇少年"},{"id":"valefor","name":"仙巴・華利弗","short":"華利弗","en":"VALEFOR","hue":"#a6ecff","size":206,"role":"虛偽與信望的神魔","style":"冰獸停滯","detail":"先令對手停低，再收窄距離，等冰晶一齊爆開。","quote":"你以為係冰？只係你慢咗半步。","combo":"RQEF","meter":"魯夫","passive":"命中暈眩中嘅敵人，傷害提升。","topic":"速率","vessel":"金鈴項鏈","moves":[["雪獸爪","近身撕出三道霜痕，儲一層魯夫。","melee",160,3,"gain"],["冰獸咆哮破","冰獸張口射出成排冰刃，儲兩層魯夫。","shot",670,4,"charge"],["狐雪避步","沿冰痕退開，同時重置咆哮破冷卻。","retreat",300,1,"reset"],["停滯","預判敵人位置埋下冰棘，稍後升起令對方暈眩。","trap",580,1,"stun"],["碎晶風雪","消耗魯夫，讓敵陣內嘅冰片四散爆裂。","storm",685,4,"spend"],["銀鐲換裝","轉用佛卡洛，以旋風捲起敵人。","form",100,1,"none"],["冰獸結晶陣","結晶陣由身邊向外綻放，凍住周圍敵人。","nova",560,5,"stun"]],"sources":["https://www.project-magi.com/news/news_detail.html?id=15650","https://honcierge.jp/articles/shelf_story/4163","https://zh.wikipedia.org/wiki/魔奇少年角色列表"],"series":"魔奇少年"},{"id":"focalor","name":"仙巴・佛卡洛","short":"佛卡洛","en":"FOCALOR","hue":"#67f8c1","size":220,"role":"支配與服從的神魔","style":"黑羽乘風","detail":"由地面捲起一群敵人，閃去佢哋背後再接風裂斬。","quote":"逆風？好呀，正好起飛。","combo":"REQF","meter":"魯夫","passive":"追擊浮空中嘅敵人，傷害提升。","topic":"方向與角度","vessel":"右腕銀鐲","moves":[["夜羽刃","黑羽接連劃過身前，儲一層魯夫。","melee",224,2,"gain"],["風裂斬","將雙臂旋風合成一道龍捲風，沿路捲起敵人。","shot",695,3,"launch"],["乘風渡","借一陣黑羽風繞到敵人背後，儲兩層魯夫。","blink",505,1,"charge"],["風眼牽引","把四周敵人拖入身邊風眼，方便起手。","nova",410,1,"pull"],["雙嵐回剪","消耗魯夫，兩股逆向旋風在敵陣交叉連擊。","storm",720,6,"spend"],["中指環換裝","轉用桀派，以音波擾亂敵人。","form",100,1,"none"],["黑翼天穹","喚出巨鳥颶風橫掃長距離，捲起整排敵人。","beam",1060,8,"launch"]],"sources":["https://www.project-magi.com/news/news_detail.html?id=15650","https://honcierge.jp/articles/shelf_story/4163","https://zh.wikipedia.org/wiki/魔奇少年角色列表"],"series":"魔奇少年"},{"id":"zepar","name":"仙巴・桀派","short":"桀派","en":"ZEPAR","hue":"#ff87cb","size":175,"role":"精神與傀儡的神魔","style":"夢聲指令","detail":"以聲音埋低暗示，等對手走入夢境再牽返身邊。","quote":"細聲啲，佢就快瞓着喇。","combo":"EQRF","meter":"魯夫","passive":"消耗魯夫時延長暈眩。","topic":"比與率","vessel":"右手中指戒","moves":[["羊鈴彈","彈出一粒短距音波，命中儲一層魯夫。","shot",395,1,"gain"],["號令回聲","向外送出重疊音波，儲兩層魯夫。","nova",390,3,"charge"],["耳語寄宿","細小光靈飛近對手，留下增傷標記。","shot",715,1,"mark"],["新月催眠","在對手腳下展開夢境，稍後令對方暈眩。","trap",635,1,"stun"],["傀儡提線","以幻線將遠處目標拉近，接近身音波。","beam",696,2,"pull"],["銀鏈換裝","轉用佛爾佛爾，以暗翼追擊標記目標。","form",100,1,"none"],["萬籟聽令","釋放全數魯夫，以巨響震懾附近敵人。","nova",610,4,"spend"]],"sources":["https://www.project-magi.com/news/news_detail.html?id=15650","https://honcierge.jp/articles/shelf_story/4163","https://zh.wikipedia.org/wiki/魔奇少年角色列表"],"series":"魔奇少年"},{"id":"furfur","name":"仙巴・佛爾佛爾","short":"佛爾佛爾","en":"FURFUR","hue":"#d28aff","size":223,"role":"闇黑與狂喜的神魔","style":"蝠翼蝕印","detail":"先用暗光烙印，再靠連擊吸血喺敵陣中撐住。","quote":"熄咗燈，輪到我搵你。","combo":"QERF","meter":"魯夫","passive":"命中帶標記嘅敵人可回復體力。","topic":"百分數","vessel":"銀色項鏈","moves":[["夜蝕鉤爪","伸出雙爪突襲，儲一層魯夫。","melee",187,2,"gain"],["冥光彈","射出一顆紫色光彈，為對手加上蝕印。","shot",765,1,"mark"],["夜蝠群渡","化成蝠影穿到敵後，命中儲兩層魯夫。","blink",540,3,"charge"],["血月殘照","暗月在敵陣爆開，將部分傷害化作體力。","storm",625,3,"drain"],["深紅裂翼","消耗魯夫向前俯衝，以雙翼追斬。","dash",360,2,"spend"],["食指環換裝","轉用威沛，退到遠處召喚劍雨。","form",100,1,"none"],["冥夜狂宴","召喚蝠群追咬敵人，吸取體力。","summon",790,8,"drain"]],"sources":["https://www.project-magi.com/news/news_detail.html?id=15650","https://honcierge.jp/articles/shelf_story/4163","https://zh.wikipedia.org/wiki/魔奇少年角色列表"],"series":"魔奇少年"},{"id":"vepar","name":"仙巴・威沛","short":"威沛","en":"VEPAR","hue":"#35e5dd","size":217,"role":"海蝶雙蛇的魔裝","style":"退潮劍雨","detail":"收起魚尾向後撤，等對手追入蛇陣，再從遠處落劍雨。","quote":"捉到浪頭，都未必避得開雨。","combo":"REQF","meter":"魯夫","passive":"拉開距離後，遠距命中傷害提升。","topic":"距離與坐標","vessel":"右手食指戒","moves":[["蝶鰭飛刃","由尾鰭彈出一片水刃，儲一層魯夫。","shot",515,1,"gain"],["碎浪長流","貫穿前方嘅急流連擊三次，儲兩層魯夫。","beam",930,3,"charge"],["退潮蝶步","化成海蝶往後滑行，短暫減少所受傷害。","retreat",321,1,"shield"],["盤蛇水牢","在敵人附近留下水蛇，等佢收緊令對方暈眩。","trap",720,2,"stun"],["雙蛇逐浪","召喚雙蛇交替出擊，消耗魯夫增傷。","summon",860,4,"spend"],["金鐲換裝","轉用克羅賽爾，虎躍撲近目標。","form",100,1,"none"],["千劍時雨","從高空灑下密集劍雨，消耗魯夫重創遠處敵群。","storm",1150,12,"spend"]],"sources":["https://www.project-magi.com/news/news_detail.html?id=15650","https://honcierge.jp/articles/shelf_story/4163","https://zh.wikipedia.org/wiki/魔奇少年角色列表"],"series":"魔奇少年"},{"id":"crocell","name":"仙巴・克羅賽爾","short":"克羅賽爾","en":"CROCELL","hue":"#ffaf45","size":229,"role":"金鐲虎獸的魔裝","style":"虎步壓陣","detail":"虎爪開路，接一記近身重斬，逼對手留喺你嘅攻擊範圍。","quote":"我行一步，睇下你要退幾多步。","combo":"QFER","meter":"魯夫","passive":"貼身攻擊傷害提升。","topic":"估算與量度","vessel":"左腕金鐲","moves":[["虎紋掌","貼身拍出一記重掌，儲一層魯夫。","melee",141,1,"gain"],["猛虎落地","猛撲前方，命中儲兩層魯夫。","dash",505,1,"charge"],["伏虎反撲","收爪守住原位，短時間內受擊即反擊。","guard",188,1,"counter"],["王牙斷岳","消耗魯夫，以巨刃重劈身前敵人。","melee",209,1,"spend"],["鎮山吼","以虎嘯震暈周圍敵人，留出反擊空間。","nova",325,1,"stun"],["解除魔裝","收起金鐲，回復七海霸王仙巴本體。","form",100,1,"none"],["百獸踏嶺","巨虎踏碎地面，把近身敵群震至半空。","nova",457,3,"launch"]],"sources":["https://www.project-magi.com/news/news_detail.html?id=15650","https://honcierge.jp/articles/shelf_story/4163","https://zh.wikipedia.org/wiki/魔奇少年角色列表"],"series":"魔奇少年"}],"sizes":{"v17-pose1":[1327,1236],"v17-pose2":[1437,1232],"v17-pose3":[1468,1232],"v17-pose4":[1454,1170],"v17-pose5":[1462,1137],"v17-pose6":[1503,1142],"v17-pose7":[1227,1207],"v17-pose8":[1286,1225],"v17-fx1":[1484,1060],"v17-ult1":[1120,1400],"v17-fx2":[1484,1060],"v17-ult2":[1120,1400],"v17-fx3":[1484,1060],"v17-ult3":[1120,1400],"v17-fx4":[1484,1060],"v17-ult4":[1120,1400],"v17-fx5":[1484,1060],"v17-ult5":[1120,1400],"v17-fx6":[1918,822],"v17-ult6":[1448,1086],"v17-fx7":[1176,1344],"v17-ult7":[888,1776],"v17-equip":[888,1776],"v17-face1":[612,612],"v17-face2":[612,612],"v17-face3":[612,612],"v17-face4":[612,612],"v17-face5":[612,612],"v17-face6":[612,612],"v17-face7":[612,612],"v17-face8":[612,612],"v17-face9":[612,612],"v17-run1":[1540,747],"v17-run2":[1540,747],"v17-run3":[1540,747],"v17-run4":[1540,747],"v17-run5":[1540,747],"v17-run6":[1540,747],"v17-run7":[924,747],"v17-run8":[924,747]},"rects":{"v17-pose1":[[2,2,219,406],[2,420,269,347],[2,801,255,431],[225,2,185,414],[275,420,250,377],[261,801,238,325],[414,2,176,386],[529,420,256,315],[503,801,212,418],[594,2,176,408],[789,420,234,374],[719,801,244,400],[774,2,164,411],[1027,420,296,363],[967,801,245,400]],"v17-pose2":[[2,2,198,409],[2,422,290,322],[2,760,236,451],[204,2,155,395],[296,422,265,316],[242,760,215,403],[363,2,246,416],[565,422,325,315],[461,760,314,403],[613,2,201,381],[894,422,284,334],[779,760,243,414],[818,2,152,406],[1182,422,251,316],[1026,760,246,468]],"v17-pose3":[[2,2,218,398],[2,437,325,291],[2,778,186,450],[224,2,230,431],[331,437,273,337],[192,778,215,422],[458,2,172,375],[608,437,279,275],[411,778,285,395],[634,2,125,386],[891,437,285,285],[700,778,256,440],[763,2,226,425],[1180,437,284,296],[960,778,294,387]],"v17-pose4":[[2,2,233,370],[2,403,288,348],[2,755,256,356],[239,2,202,382],[294,403,245,336],[262,755,214,411],[445,2,228,391],[543,403,276,336],[480,755,262,404],[677,2,230,397],[823,403,293,339],[746,755,259,410],[911,2,228,389],[1120,403,330,345],[1009,755,264,405]],"v17-pose5":[[2,2,240,354],[2,417,261,284],[2,740,247,355],[246,2,228,411],[267,417,276,319],[253,740,326,393],[478,2,255,320],[547,417,298,279],[583,740,303,290],[737,2,250,380],[849,417,271,257],[890,740,314,393],[991,2,205,355],[1124,417,230,294],[1208,740,250,275]],"v17-pose6":[[2,2,137,370],[2,386,253,319],[2,709,177,391],[143,2,256,356],[259,386,293,295],[183,709,271,415],[403,2,252,354],[556,386,310,305],[458,709,276,421],[659,2,219,374],[870,386,307,296],[738,709,250,405],[882,2,240,380],[1181,386,318,317],[992,709,293,429]],"v17-pose7":[[2,2,333,424],[2,430,405,325],[2,763,398,440],[339,2,350,416],[411,430,401,329],[404,763,398,430],[693,2,331,413],[816,430,407,318],[806,763,403,437]],"v17-pose8":[[2,2,296,415],[2,421,439,370],[2,795,406,422],[302,2,314,411],[445,421,411,361],[412,795,395,419],[620,2,400,411],[860,421,422,317],[811,795,413,426]],"v17-run1":[[2,2,168,245,1],[2,251,260,196,0.72],[2,500,184,245,1.09],[310,2,149,245,1],[310,251,243,219,0.7203947368421053],[310,500,184,245,0.993421052631579],[618,2,164,245,1],[618,251,225,189,0.72],[618,500,229,245,0.9492753623188406],[926,2,159,245,1],[926,251,222,206,0.72],[926,500,249,213,0.7319587628865979],[1234,2,155,245,1],[1234,251,239,201,0.72],[1234,500,154,245,1.09]],"v17-run2":[[2,2,141,245,1],[2,251,230,245,0.7469879518072289],[2,500,147,245,1.09],[310,2,138,245,1],[310,251,225,236,0.7444794952681388],[310,500,207,245,0.807570977917981],[618,2,168,245,1],[618,251,240,245,0.8154761904761905],[618,500,281,243,0.7232142857142857],[926,2,168,245,1],[926,251,271,238,0.7484276729559748],[926,500,140,245,1.09],[1234,2,146,245,1],[1234,251,237,241,0.7347560975609756],[1234,500,245,244,0.7439024390243902]],"v17-run3":[[2,2,147,245,1],[2,251,240,201,0.72],[2,500,151,245,1.0361842105263157],[310,2,143,245,1],[310,251,243,226,0.72],[310,500,212,236,0.72],[618,2,151,245,1],[618,251,228,207,0.72],[618,500,115,245,1.09],[926,2,130,245,1],[926,251,219,204,0.72],[926,500,260,245,0.8305084745762712],[1234,2,150,245,1],[1234,251,247,215,0.72],[1234,500,246,229,0.722397476340694]],"v17-run4":[[2,2,197,245,1],[2,251,266,245,0.7942028985507247],[2,500,214,245,0.7246376811594203],[310,2,185,245,1],[310,251,256,245,0.7611940298507462],[310,500,179,245,0.9283582089552239],[618,2,193,245,1],[618,251,285,245,0.7585139318885449],[618,500,304,211,0.7430340557275542],[926,2,196,245,1],[926,251,276,245,0.7537537537537538],[926,500,218,245,0.93993993993994],[1234,2,210,245,1],[1234,251,260,245,0.7606060606060606],[1234,500,257,229,0.72]],"v17-run5":[[2,2,222,245,1],[2,251,254,227,0.8194945848375451],[2,500,242,237,0.855595667870036],[310,2,209,245,1],[310,251,294,243,0.788961038961039],[310,500,258,245,0.8863636363636364],[618,2,268,245,1],[618,251,290,234,0.8830188679245283],[618,500,239,245,1.09],[926,2,233,245,1],[926,251,289,236,0.8222996515679443],[926,500,241,245,1.09],[1234,2,212,245,1],[1234,251,243,214,0.7697841726618705],[1234,500,184,245,1.0539568345323742]],"v17-run6":[[2,2,196,245,1],[2,251,217,245,0.9140893470790378],[2,500,261,243,0.8350515463917526],[310,2,223,245,1],[310,251,282,230,0.7903780068728522],[310,500,247,229,0.7869415807560137],[618,2,222,245,1],[618,251,264,245,0.9044368600682594],[618,500,304,206,0.72],[926,2,212,245,1],[926,251,265,245,0.9049295774647887],[926,500,222,245,0.9647887323943662],[1234,2,218,245,1],[1234,251,299,245,0.8241042345276873],[1234,500,304,230,0.7687296416938111]],"v17-run7":[[2,2,272,245,1],[2,251,304,222,0.847953216374269],[2,500,254,245,1.09],[310,2,241,245,1],[310,251,304,231,0.8107344632768362],[310,500,272,245,1.0141242937853108],[618,2,256,245,1],[618,251,304,211,0.8411764705882353],[618,500,256,245,1.0735294117647058]],"v17-run8":[[2,2,245,245,1],[2,251,304,221,0.8211382113821138],[2,500,229,245,1.09],[310,2,266,245,1],[310,251,304,220,0.9876160990712074],[310,500,203,245,1.09],[618,2,275,245,1],[618,251,304,199,0.8722741433021807],[618,500,302,245,1.0623052959501558]]},"atlas":{"chrollo":{"sheet":"v17-pose1","row":0,"id":"chrollo","slot":0,"face":"v17-face1","fx":"v17-fx1","fxrow":0,"rows":5,"ult":"v17-ult1","stride":"v17-run1"},"nobunaga":{"sheet":"v17-pose1","row":1,"id":"nobunaga","slot":1,"face":"v17-face1","fx":"v17-fx1","fxrow":1,"rows":5,"ult":"v17-ult1","stride":"v17-run1"},"feitan":{"sheet":"v17-pose1","row":2,"id":"feitan","slot":2,"face":"v17-face1","fx":"v17-fx1","fxrow":2,"rows":5,"ult":"v17-ult1","stride":"v17-run1"},"machi":{"sheet":"v17-pose1","row":3,"id":"machi","slot":3,"face":"v17-face1","fx":"v17-fx1","fxrow":3,"rows":5,"ult":"v17-ult1","stride":"v17-run1"},"hisoka":{"sheet":"v17-pose1","row":4,"id":"hisoka","slot":0,"face":"v17-face2","fx":"v17-fx1","fxrow":4,"rows":5,"ult":"v17-ult1","stride":"v17-run1"},"phinks":{"sheet":"v17-pose2","row":0,"id":"phinks","slot":1,"face":"v17-face2","fx":"v17-fx2","fxrow":0,"rows":5,"ult":"v17-ult2","stride":"v17-run2"},"shalnark":{"sheet":"v17-pose2","row":1,"id":"shalnark","slot":2,"face":"v17-face2","fx":"v17-fx2","fxrow":1,"rows":5,"ult":"v17-ult2","stride":"v17-run2"},"franklin":{"sheet":"v17-pose2","row":2,"id":"franklin","slot":3,"face":"v17-face2","fx":"v17-fx2","fxrow":2,"rows":5,"ult":"v17-ult2","stride":"v17-run2"},"shizuku":{"sheet":"v17-pose2","row":3,"id":"shizuku","slot":0,"face":"v17-face3","fx":"v17-fx2","fxrow":3,"rows":5,"ult":"v17-ult2","stride":"v17-run2"},"pakunoda":{"sheet":"v17-pose2","row":4,"id":"pakunoda","slot":1,"face":"v17-face3","fx":"v17-fx2","fxrow":4,"rows":5,"ult":"v17-ult2","stride":"v17-run2"},"bonolenov":{"sheet":"v17-pose3","row":0,"id":"bonolenov","slot":2,"face":"v17-face3","fx":"v17-fx3","fxrow":0,"rows":5,"ult":"v17-ult3","stride":"v17-run3"},"uvogin":{"sheet":"v17-pose3","row":1,"id":"uvogin","slot":3,"face":"v17-face3","fx":"v17-fx3","fxrow":1,"rows":5,"ult":"v17-ult3","stride":"v17-run3"},"kortopi":{"sheet":"v17-pose3","row":2,"id":"kortopi","slot":0,"face":"v17-face4","fx":"v17-fx3","fxrow":2,"rows":5,"ult":"v17-ult3","stride":"v17-run3"},"kalluto":{"sheet":"v17-pose3","row":3,"id":"kalluto","slot":1,"face":"v17-face4","fx":"v17-fx3","fxrow":3,"rows":5,"ult":"v17-ult3","stride":"v17-run3"},"meruem":{"sheet":"v17-pose3","row":4,"id":"meruem","slot":2,"face":"v17-face4","fx":"v17-fx3","fxrow":4,"rows":5,"ult":"v17-ult3","stride":"v17-run3"},"hashirama":{"sheet":"v17-pose4","row":0,"id":"hashirama","slot":3,"face":"v17-face4","fx":"v17-fx4","fxrow":0,"rows":5,"ult":"v17-ult4","stride":"v17-run4"},"tobirama":{"sheet":"v17-pose4","row":1,"id":"tobirama","slot":0,"face":"v17-face5","fx":"v17-fx4","fxrow":1,"rows":5,"ult":"v17-ult4","stride":"v17-run4"},"itachi":{"sheet":"v17-pose4","row":2,"id":"itachi","slot":1,"face":"v17-face5","fx":"v17-fx4","fxrow":2,"rows":5,"ult":"v17-ult4","stride":"v17-run4"},"obito":{"sheet":"v17-pose4","row":3,"id":"obito","slot":2,"face":"v17-face5","fx":"v17-fx4","fxrow":3,"rows":5,"ult":"v17-ult4","stride":"v17-run4"},"genos":{"sheet":"v17-pose4","row":4,"id":"genos","slot":3,"face":"v17-face5","fx":"v17-fx4","fxrow":4,"rows":5,"ult":"v17-ult4","stride":"v17-run4"},"bang":{"sheet":"v17-pose5","row":0,"id":"bang","slot":0,"face":"v17-face6","fx":"v17-fx5","fxrow":0,"rows":5,"ult":"v17-ult5","stride":"v17-run5"},"atomic":{"sheet":"v17-pose5","row":1,"id":"atomic","slot":1,"face":"v17-face6","fx":"v17-fx5","fxrow":1,"rows":5,"ult":"v17-ult5","stride":"v17-run5"},"metalknight":{"sheet":"v17-pose5","row":2,"id":"metalknight","slot":2,"face":"v17-face6","fx":"v17-fx5","fxrow":2,"rows":5,"ult":"v17-ult5","stride":"v17-run5"},"flash":{"sheet":"v17-pose5","row":3,"id":"flash","slot":3,"face":"v17-face6","fx":"v17-fx5","fxrow":3,"rows":5,"ult":"v17-ult5","stride":"v17-run5"},"reze":{"sheet":"v17-pose5","row":4,"id":"reze","slot":0,"face":"v17-face7","fx":"v17-fx5","fxrow":4,"rows":5,"ult":"v17-ult5","stride":"v17-run5"},"makima":{"sheet":"v17-pose6","row":0,"id":"makima","slot":1,"face":"v17-face7","fx":"v17-fx6","fxrow":0,"rows":3,"ult":"v17-ult6","stride":"v17-run6"},"kirito":{"sheet":"v17-pose6","row":1,"id":"kirito","slot":2,"face":"v17-face7","fx":"v17-fx6","fxrow":1,"rows":3,"ult":"v17-ult6","stride":"v17-run6"},"asuna":{"sheet":"v17-pose6","row":2,"id":"asuna","slot":3,"face":"v17-face7","fx":"v17-fx6","fxrow":2,"rows":3,"ult":"v17-ult6","stride":"v17-run6"},"sinbad":{"sheet":"v17-pose6","row":3,"id":"sinbad","slot":0,"face":"v17-face8","fx":"v17-fx7","fxrow":0,"rows":8,"ult":"v17-ult7","stride":"v17-run6"},"baal":{"sheet":"v17-pose6","row":4,"id":"baal","slot":1,"face":"v17-face8","fx":"v17-fx7","fxrow":1,"rows":8,"ult":"v17-ult7","stride":"v17-run6"},"valefor":{"sheet":"v17-pose7","row":0,"id":"valefor","slot":2,"face":"v17-face8","fx":"v17-fx7","fxrow":2,"rows":8,"ult":"v17-ult7","stride":"v17-run7"},"focalor":{"sheet":"v17-pose7","row":1,"id":"focalor","slot":3,"face":"v17-face8","fx":"v17-fx7","fxrow":3,"rows":8,"ult":"v17-ult7","stride":"v17-run7"},"zepar":{"sheet":"v17-pose7","row":2,"id":"zepar","slot":0,"face":"v17-face9","fx":"v17-fx7","fxrow":4,"rows":8,"ult":"v17-ult7","stride":"v17-run7"},"furfur":{"sheet":"v17-pose8","row":0,"id":"furfur","slot":1,"face":"v17-face9","fx":"v17-fx7","fxrow":5,"rows":8,"ult":"v17-ult7","stride":"v17-run8"},"vepar":{"sheet":"v17-pose8","row":1,"id":"vepar","slot":2,"face":"v17-face9","fx":"v17-fx7","fxrow":6,"rows":8,"ult":"v17-ult7","stride":"v17-run8"},"crocell":{"sheet":"v17-pose8","row":2,"id":"crocell","slot":3,"face":"v17-face9","fx":"v17-fx7","fxrow":7,"rows":8,"ult":"v17-ult7","stride":"v17-run8"}}})</script></body></html>

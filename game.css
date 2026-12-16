@@ -2003,3 +2003,14 @@ nav{gap:5px}.tool,#guide{height:clamp(30px,7.7vw,46px);width:clamp(30px,7.7vw,46
  #panel.page-end .result div{font-size:11px;white-space:nowrap}
  #panel.page-end .result strong{font-size:16px}
 }
+
+.showBurst.book17 {left:auto;right:8%;color:#ffdf9d;text-decoration:none;border-color:#ffdf9d80}
+.glyph17 {background-color:#050619}
+#djinn17{display:flex;position:absolute;right:max(env(safe-area-inset-right),var(--margin));top:calc(env(safe-area-inset-top) + clamp(59px,8.5dvh,105px));gap:clamp(3px,.33vw,7px);pointer-events:auto;padding:4px 5px 6px;background:#060e22b3;border-radius:7px}
+#djinn17 button{position:relative;border:1px solid #8ea8c1aa;background:#09112d;width:clamp(30px,2.65vw,57px);aspect-ratio:1/1;border-radius:4px;isolation:isolate;padding:0;opacity:.92;touch-action:manipulation}
+#djinn17 i{position:absolute;inset:0;border-radius:3px}
+#djinn17 b{position:absolute;right:-1px;bottom:-3px;font:700 clamp(10px,.72vw,14px)/1.24 system-ui;color:white;text-shadow:0 1px 2px black;background:#040c20d4;padding:0 .25em;border-radius:2px}
+#djinn17 button:is([aria-pressed=true],:hover,:focus-visible){opacity:1;border-color:var(--t17);box-shadow:0 0 9px var(--t17);transform:translateY(-3px)}
+#djinn17 button[aria-pressed=true] b{background:var(--t17);color:#08142c;text-shadow:none}
+@media(max-height:520px){#djinn17{top:calc(env(safe-area-inset-top) + 49px);gap:3px}#djinn17 button{width:clamp(22px,3.9vw,34px)}}
+@media(orientation:portrait) and (max-width:680px){#djinn17{top:calc(100% + 4px);right:2%;gap:4px}#djinn17 button{width:7vw}#chosenArt .book17{top:auto;bottom:4%;font-size:11px;padding:.34em .56em}}
